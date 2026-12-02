@@ -1,92 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796200022;
-	b=dyNKISVBs2I22Xnmu77xjy4mpeaHsA6oYP3HEeWcffQkBLN0JzAJtDmGbFw7t4IoFckK
-	 6o9DDZ+0+YCgjPRpq1tUrBWu7DicuMQozPch3Xg7PkgtXrkMLh2IruPC6hBWCS8GA2z+i
-	 cDPW7e2tjnCPRlZiqAkGdZlFaEebe8sBT7AgVw/Dgob9wgCkLXpjdD8vAMAUqPj0HTpyM
-	 ZQpgODlb3u/1ckF03YdPTU8v6REe0IJpyldBdsmFQA/LfP/hNlBFDXjoccJtyYzF49w51
-	 M8+jkjfbew9REQcn6ifUOA/PcytHxYbamhRqejAni1iEi2owJbPNEoL1ohX9FmZ1QKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200022;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:Date:
-	 Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
-	b=TPTxRvZV3YVagHA+As36WGZBnfDxXssApgLHji1Nk2MiCJccjzyZTWXZL1FIu5939X7C
-	 JrtZ2fGiN5NXLt0GR2gZgL+F0mB3vdavYzXxF2ITkG4c4/AvKMtZ67GO9kZWmrUMvNA4B
-	 Zi1bRR98GbAet4MI7RSvbrBR15Skv7xpG5Lbqhq0k7ggAAqnBxU6jqWYfiAOLSEejHJVq
-	 8Tg72T5b1/SJX2f40KGXxk+2SZcxqp+6pgExFxRwqkwz9vK5lao/JYyYL9IO2k+jxzWRX
-	 1rXaMRqYZruPZCQ4IE10FswxEdpTqsNSRdE/ZG+kh3hNQxWL8K2YEEw377Gt9jZO07w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=jNgwwp4Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.18
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011018.outbound.protection.outlook.com [52.101.57.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796216382;
+	b=uxmAvI2ZxKHdLHZ1+7GkJmoyhOmDkM+UCtjkeuNrV7b2hhGJ5oOBBGRmuFr+IDQQMWRb
+	 MtW3Dm0br3Ru8svMa1k/tKtYVkCv3xblNCvdW5d3cpmFdeN5ofv+igkQqNg5VgnJSjGoU
+	 6TKBoJagRd0eBgq2Mgw/lcVHPIJ2VJNqeSP1ZP6zQrfmcXSUQO6XF6IPN4EPwD4NcTidG
+	 NsbM/hjHanl/2GwKd1EpYJUzMhQAsRftAr6nqhJeiB+qbRorwgrsEvOL2oghif/TQ75pr
+	 YZMo5VZilTCqzoGwjcoL5A9rDFHBk7s8ltGEh3SZ0nCs1nnW1HGXP342zR6rIkFykGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216382;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=owEpxqGKzoGGpMagmbclQsL8s36T+Z0mmLXMV8Q7rMU=;
+	b=L8FGs4604GR5sO8ZcpdnDvCVhT2n+6MknLMWnWtMSpOAB4KNzoWFuFZUsvMs3iEqltBW
+	 0LXJlyc1rDyDrmnmBvZSs/CW3SecMAg8RANBoIJdJwJciJLgqiBLyDs7RXovRrz5PqpyG
+	 rCc9bmKJOJv3ac3XmVqh7C36GIDmzfAeWFhMctAf9l9BWduXXXAkbEU9nkvKHN+f/skU9
+	 xHdRKp8OnwqyE9XjEMMtGiAKP+p+izlNDoAlqYuisHgyPkyrAcEYvvEZMHXTYuYzb1K5+
+	 RGd0jqlN1aQFxgHmzF9LQAc26OEKratXZwdP6DdH8GiUqc483ufMa3HjLStkGucUCVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZg6bsHA;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B32606A322;
-	Wed,  2 Dec 2026 08:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B32606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D482606A32A;
+	Wed,  2 Dec 2026 12:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D482606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=jNgwwp4Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qs3E4cwMrGvb54VO5Auo+6KYvBl5fzFxe1Ni6uHCNPcZ8ax8fJUit/hOmvpohQ/iyw02sLwRNEvwnAmaslK9SZMpHXsEYGMFbO58cmUFJWY4+mEK2p75bywh7XSSONLGdD4p0IazqNFA93FNoefT5wsnY+826fckSkAqlmPPT6GyF5TRoXOsEPuPhhyoBskcU1g17HC2TQGJNJNJW83iATQIzUKvLnGy+y3+s4RVUNyEJJnArAzmb6jvb+JeKg63J78c+poXnrGNBtj/cF0MQnDZuablRoBG0SDLISExqNsHGGY4JA9ZvInVRMM0n/8o1/ecoNF/1fZ4kq1VP4yswg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
- b=BMKfsO+AKEt1NID7Pi3IJYSExd0H3+7RbiK2M8Gq71AlIiJRbRw1W1mABMJbD/7a1een8GWBNCYDywYftw4McK7e2iFgejfP/AVMl9QzR1A3ONXkJv9P7mRHrvhcaFRtZqAcDJHfa7gcmQEbqbYOc9iVVXPY3iSEO+OVgfGWqBke+D4yBmj9/Gk3sjuUv94zaUgYxnjndKYO7BaIUM6D3EowY/VHga3tu5dWXsGPBxKs+swSToT4xz8f6lezvESwaptKqEH5wr1S6McdZlMQdoEhItwD1sl6uyzugyQAT0SU8dnE/KFS5OT2B07JBj7daiKDD/dsjmzn4qwVj43HXg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
- b=jNgwwp4YLo6UU9bD7Q7iTOLDUsD8BAA5xXjibe4gTYfNWoqAt+OkmYJyECczTFTA3mROzdp2QsMsiRPcdNKmNnHdqwuJYG6zP3FPVt0X5RrgGKcUKD9TqcQFjl5ZdY0mIuWB6fruRc9MmhTybNm5JUX4s7fUEAqn9PnqUJRBFRiF6hKn90L/mB3wT39JlGOQ1nySzvyWgcha3dxS39W1/LBqFAaoh6Hh0AChSOisiig1TY19IrPsfFFt0zHAz3Fn+D14JePABVQaESHG3ZF+apC6mahalOYF6T6/ZoxOqSlKSeQ3aH3NiwZ1WpcfvK3a0yTD6QtPffN0ZzS/oK6cgA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
- by CH8PR03MB270794.namprd03.prod.outlook.com (2603:10b6:610:32d::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 08:26:58 +0000
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 08:26:58 +0000
-From: tze.yee.ng@altera.com
-To: Moritz Fischer <mdf@kernel.org>,
-	Xu Yilun <yilun.xu@intel.com>,
-	Tom Rix <trix@redhat.com>,
-	linux-fpga@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZg6bsHA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796216382; x=1827752382;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=owEpxqGKzoGGpMagmbclQsL8s36T+Z0mmLXMV8Q7rMU=;
+  b=FZg6bsHAvCMgkzg4V7dZWzB59w3i4N09QFlUjaSeqW1EB/gsQyi6LCLf
+   v+GMs9aY9a0ij3895/yjNtDC91TaLsSJ6wacb2sokRTAycPlMDI4MD2eP
+   HHpxm4oBa9rV5YIVqwB6FTDC1hvUzEbb1K2U9dsoWhwvsUh/71pdTvF3/
+   f5uWZY8F3bWxr8jCUd3YRr0xVcIAo8H+ALmD31tXsIhnk/3Fna20ejCr9
+   OxyJzxx1MdeCsN8nb5PNllFmKkpDOh6EBlEYD9SygrTfrkeqyrqWMd42r
+   n5/catKpZhs+qcgCB/5D2vro0hhf8zW+mRMxaFFjVLp5xTh0V/0iwEEMn
+   A==;
+X-CSE-ConnectionGUID: lBZUlv3XRQCuRZtg6PrD4g==
+X-CSE-MsgGUID: jnm73E9HS2ycB7SbvBKu8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052876"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5052876"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:59:42 -0800
+X-CSE-ConnectionGUID: szUwxpnMSL6oA6pE8XjyWw==
+X-CSE-MsgGUID: enmN0PqTSSSaIIvgQKOdYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15170399"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa012.fm.intel.com with ESMTP; 02 Dec 2026 04:59:39 -0800
+Date: Wed, 2 Dec 2026 20:48:43 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "NG, TZE YEE" <tze.yee.ng@altera.com>
+Cc: Moritz Fischer <mdf@kernel.org>, Xu Yilun <yilun.xu@intel.com>,
+	Tom Rix <trix@redhat.com>, linux-fpga@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] fpga: altera-cvp: Handle truncated bitstream
-Date: Wed,  2 Dec 2026 16:26:54 +0800
-Message-ID: <20261202082654.91189-1-tze.yee.ng@altera.com>
-X-Mailer: git-send-email 2.43.7
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR07CA0019.namprd07.prod.outlook.com
- (2603:10b6:a03:414::31) To SJ0PR03MB5950.namprd03.prod.outlook.com
- (2603:10b6:a03:2d3::20)
+Subject: Re: [PATCH v2] fpga: altera-cvp: Handle truncated bitstream with
+ padding buffer
+Message-ID: <axATq9NJip66ac8Y@yilunxu-OptiPlex-7050>
+References: <3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com>
+ <awriD1uAiBgmq0Rk@yilunxu-OptiPlex-7050>
+ <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
 X-Mailing-List: linux-fpga@vger.kernel.org
 List-Id: <linux-fpga.vger.kernel.org>
 List-Post: <mailto:linux-fpga@vger.kernel.org>
@@ -96,174 +82,132 @@ List-Unsubscribe: <mailto:linux-fpga+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fpga+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|CH8PR03MB270794:EE_
-X-MS-Office365-Filtering-Correlation-Id: 848698d2-8674-444b-2680-08df504e080c
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|18002099003|55112099003|10067099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261026135527099003|261026140227099003|261028144727099003|261021123027099003|261026121527099003|261026130827099003|261021121427099003|261102123227099003|261021130227099003|261021135927099003|261021133027099003|261022113327099003|261022075727099003|261022115727099003|261022105027099003|261009223027099003|261009221227099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	lWvM5bCTTWdVQuO6M7c6i30CEHa/2XfYKmY/ajT9iwjU7nZEEehECniqSrSp6jj0BG5HpdkjhN7EccL2MhGJX90KMsxUo05Sd6tw5NdYiW3BRqiSNYJWEa2Ggy+0+rONl7Q47bJzzE7f+Es0V3Uj+RZXHBRFNqkCl+DY53/LKXRzem6+RM+hwxLilVbUz9aM1DRL8ZcyvAwlQxMZ2XgPNy/qmh74RN+lCk6iiPQRmXEoI7KrxQxJvZsk0WmVtdS4UmLoqXGA3QPDImGhkMcCAJz0YjhR05XUOyGf6eBc3eSRvStvjXtymNPYt18uoVQh2ur3d10uvw0V1kLQ8KdV41kFDpKqj083d0EjyA71t7bV79jwXSuveEK4MxUdYcco9pScITpfar8K/Rzz63ZOUbhKw31oAEgx9epJepW3tYwue+CXidXKaIm92oTXmia120HDIeMUsteH/EuXvkhTe8jkLX8AOo4EoJ8pZdYcjJFQ3XK61b5HjDfHjRfGRM4mR4acV8/IscRhmt7Fp9OzjhIzPi84vjNUkB2T994v9g8pACdqQ/nnh2iiTWuzm3EUerX1CWpDeX/xjcqtzkdVTgART4llmKA2N6ShnYnRmo0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261026135527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261026130827099003)(261021121427099003)(261102123227099003)(261021130227099003)(261021135927099003)(261021133027099003)(261022113327099003)(261022075727099003)(261022115727099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xrQ6sluk4uPVk2LDp14qk8uiHoSwOMQ4uqtILMuaCT0pobY5GX6NnF/LSHnP?=
- =?us-ascii?Q?RezRl+EuX0beZ5CNb9qp2WutZib3Zno4eiBhfLO5RFSnh0zz8BLMBT2ogbt5?=
- =?us-ascii?Q?FwqiVaSLTSynzuD2XrCgtZjb/J1LobTitCW/S0P8+rTZ982Uiw+ExH4afmtC?=
- =?us-ascii?Q?XPXNZO0kenMx2dVqYx7Mw6q9dCOmFCU5c5nOM0lOUntPyET15UVsIY7YcNde?=
- =?us-ascii?Q?kt4E3hdG1PcMNmDdC6MxlecpvB6HIb3Q7wv15Dey3R7wKbtF4EXUBWS/f8zI?=
- =?us-ascii?Q?zly3arGhuxM3I+cYrGCXWZMp19tSyng4DD1LlAtjA61h+Z9OmchY2VzqG2Ab?=
- =?us-ascii?Q?8GnK6JFtCKBWbhD5RcGYUvarK7ds5VrZ2tYGLSEIWmc/dAVHl0HOLtc1tq2T?=
- =?us-ascii?Q?u6dKiauGtlu9Zh85aF/pIXgkgjm7iPi4LM/oWqQzYBn9eUm1PApuaeyeleWX?=
- =?us-ascii?Q?hpHAXMW1bMDPkMokjsqpFJekFOYICa78unKfmR2VahBFATBiZ1FwK4CHuKAR?=
- =?us-ascii?Q?kLA0U/xGb9mt/oDW6dDwaSXhpAvw21av6ezM//jGNGJaU6dUSc9fyu5oy4ZD?=
- =?us-ascii?Q?d2WrLT00k+/R7RZDAEVvvif7D5Xn8d65FSKHLU1Z6e6OnFyEqtTu1bW3Qq+v?=
- =?us-ascii?Q?c70ma5tNu0nsmSkNDsosZqsZ39LyZLTmx30sCkvzaDyga3hBObzWzR3iXVSt?=
- =?us-ascii?Q?qJC3VXe0l+AFjkGMnRuZmFr5SL+Uh63HoOoON9AhWeQ1EJ60jNcVqu+rTAxv?=
- =?us-ascii?Q?RoT0neBXYAuOVBMcEcCJpTPyPFzFoSnx3yedUrWTyPVR0f598gjhI9Uf9Gh/?=
- =?us-ascii?Q?Urut8NL5Th0b272yZhEyvq/Er2C5JAUD/FURSnulTjHRDYjZZJUYPmD6qjad?=
- =?us-ascii?Q?pLGMokyF8WxGXPgpI6HXcXny9QAxnJiu8jbUce+MI6JPvkZJROpiPzYYpSnH?=
- =?us-ascii?Q?YV9A0lqQKzyBqClej2smAI6jo47ihPQsuOijgElllLK1xGDQxrdV/qfLD0va?=
- =?us-ascii?Q?V352yeWCibi2tyQADKHeOIV0kTH4D/nxFpS++yv7E1FL+eiLlVSvUGavoTgf?=
- =?us-ascii?Q?dDZ2jzrt+Avv23Qp2lMtEl3/3lMQfSlHS3zB0j5IWl9rzLA4yrK0af2SaMFW?=
- =?us-ascii?Q?zW2Ijf3Lokh4dpBFOUgloFu7tNXHsf9k7uptTvA/Dh24Lyp9uU7Yua8lmo8N?=
- =?us-ascii?Q?UPXu1DG4iPNTsZT8h45TJQyldCsHgUp/OR0lodfei91QkLdOwjzkZuK2oCvZ?=
- =?us-ascii?Q?H3/w8bUVvCaDFmZ3jk2g+0+rc2+++ezt9GEx/EZA8BWV9dVsboqsg46Fgkh1?=
- =?us-ascii?Q?Kj+FmIU+AKuQ/egevfK162CxmdyR4AlNQ+CO9zyAIpZPFNxnDzLZ9lnlup1c?=
- =?us-ascii?Q?KqonPYfuHHBTnKY6xXYb+5TCr3sLVbqno5XOeskLGiW9QDwZkRSLTdZQteVd?=
- =?us-ascii?Q?p+pVoLa/FuQxtRFWCqAWvovVgbLvhj4Ni6pfiXGYwX6x514P1eRXMRGLOpzN?=
- =?us-ascii?Q?ExfX4/8+brCJXMqoHlIse9t/+m9G8JpbLI9EipaOOmAhy54jTT/M/sLkRtAl?=
- =?us-ascii?Q?FChRuE+o7sxxBQiBxtKMueH0lx3ID0naGZaty4WwAHPr1zxB51QeE+QENCsw?=
- =?us-ascii?Q?ubGr/h8I63nLf6rzGTK4ubGdlJT9JAQcPKdRVAPK/belbFIn8qtwhx4svcgX?=
- =?us-ascii?Q?Xh+6kNW/Y2ODyf6yr73nm7MSqs2ue5GKZBB7xI/ZU+5krq/oR4wX6G+vWb1x?=
- =?us-ascii?Q?iWfKNKWiHQ=3D=3D?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 848698d2-8674-444b-2680-08df504e080c
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:26:58.5882
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CzkO8FlMtmSxNvZGjSktpKH6Q8UHNX3jzwfxrXGqxoKN1lNSMKu8xtxr7wdCLae/IfFhyIjS1/R8fmGeoXPnNQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR03MB270794
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
 
-From: Tze Yee Ng <tze.yee.ng@altera.com>
+On Tue, Dec 01, 2026 at 03:32:38PM +0800, NG, TZE YEE wrote:
+> Hi Yilun,
+> 
+> Thanks for the review.
+> 
+> On 28/11/2026 10:15 pm, Xu Yilun wrote:
+> > On Wed, Nov 18, 2026 at 03:43:15PM +0800, tze.yee.ng@altera.com wrote:
+> > > From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+> > > 
+> > > The AIB CvP firmware requires a minimum transfer size of 4096 bytes.
+> > > When a bitstream smaller than this is sent, the firmware DMA engine
+> > 
+> > Only when < 4096? E.g. if a bitstream is 4096 + 1, it is good?
+> > 
+> 
+> No, the log was wrong. The CvP firmware moves data in 4096-byte blocks,
+> one per TX credit, and requires the host to send exactly 4096 bytes per
+> block. The driver sends the last block with only the remaining bytes,
+> so any image whose size is not a multiple of 4096 stalls on the last
+> block, 4096 + 1 included. I'll correct this in v3.
+> 
+> > > stalls waiting for the remaining data, causing a hang.
+> > > 
+> > > Allocate a 4096-byte send_buf at probe time and copy host data into
+> > > it before each block transfer, ensuring the full block size is always
+> > > sent regardless of the actual data length. Also improve error
+> > > detection in write_complete() by checking VSE_CVP_STATUS_CFG_ERR
+> > > instead of VSE_UNCOR_ERR_CVP_CFG_ERR to catch truncated or
+> > > mismatched bitstream errors.
+> > 
+> > What VSE_CVP_STATUS_CFG_ERR checks? and what VSE_UNCOR_ERR_CVP_CFG_ERR
+> > checks? why it is an improvement? Please specify in log.
+> > 
+> 
+> VSE_UNCOR_ERR_CVP_CFG_ERR (CVP_CONFIG_ERROR_LATCHED) is a sticky RW1CS
+> copy of CVP_CONFIG_ERROR, set whenever CVP_CONFIG_ERROR rises in CvP
+> mode. The driver never clears it, so after one failed configuration every
+> later attempt is reported as failed, even with a good image. On
+> newer devices it is also only reported on PCIe port 0.
+> 
+> VSE_CVP_STATUS_CFG_ERR (CVP_CONFIG_ERROR) is driven by the configuration
+> firmware, which keeps it set until the next configuration starts, so it is
+> still valid in write_complete(). Since the latched bit is only a sticky copy
+> of it, checking CVP_CONFIG_ERROR covers every error the latched bit reports.
+> I'll explain this in the v3 log.
 
-Recovering from a truncated bitstream fails on CvP V2 devices for two
-reasons.
+Then what's the connection to this 4096-byte requirement? Other errors
+doesn't trigger VSE_UNCOR_ERR_CVP_CFG_ERR?
 
-First, the CvP firmware moves data internally in 4096-byte blocks, one
-block per TX credit, and requires the host to send exactly 4096 bytes
-per block. Sending less leaves the firmware DMA waiting for the rest of
-the block, so configuration stalls. The driver sends the last block
-with only the remaining bytes, so this happens whenever the image size
-is not a multiple of 4096 bytes (e.g. 4096 + 1), which is typical of a
-truncated bitstream. Pad the last block with zero words up to the block
-size in altera_cvp_send_block(). Full blocks are still sent directly
-from the caller's buffer, so no copy is needed. V1 devices use a 4-byte
-block size, which the existing trailing-byte handling already fills, so
-they are not affected.
+> 
+> > > 
+> > > Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+> > > Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
+> > > ---
+> > > Note: I am taking over this patch from Nazim Amirul, who is no longer
+> > > working on it. Nazim is kept as the author.
+> > > 
+> > > Changes in v2:
+> > > - Rebase from linux-fpga/for-next without code changes.
+> > 
+> > I'm wondering if you agree with all his code/log so you don't change, or
+> > you just wait for me to find all the issues anyway.
+> > 
+> 
+> That's fair. I should have reviewed the patch properly before resending
+> it instead of only rebasing it. I've gone through it now and reworked
+> it as described below.
+> 
+> > > 
+> > > v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
+> > > ---
+> > >   drivers/fpga/altera-cvp.c | 18 +++++++++++++-----
+> > >   1 file changed, 13 insertions(+), 5 deletions(-)
+> > > 
+> > > diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
+> > > index 103446465e0c..c9357cbe7fc0 100644
+> > > --- a/drivers/fpga/altera-cvp.c
+> > > +++ b/drivers/fpga/altera-cvp.c
+> > > @@ -82,6 +82,7 @@ struct altera_cvp_conf {
+> > >   	u8			numclks;
+> > >   	u32			sent_packets;
+> > >   	u32			vsec_offset;
+> > > +	u8			*send_buf;
+> > >   	const struct cvp_priv	*priv;
+> > >   };
+> > > @@ -518,7 +519,9 @@ static int altera_cvp_write(struct fpga_manager *mgr, const char *buf,
+> > >   		}
+> > >   		len = min(conf->priv->block_size, remaining);
+> > > -		altera_cvp_send_block(conf, data, len);
+> > > +		memcpy(conf->send_buf, data, len);
+> > 
+> > So you copied the whole bitstream just because of some bytes of unalignment?
+> > 
+> Agreed, that was unnecessary. The copy was there so the last block
+> could be sent at full length without reading past the end of the
+> image. It also meant the last block was padded with leftover data from
+> the previous block rather than zeros.
+> 
+> v3 drops it: full blocks are written directly from the image buffer,
+> and the last short block is completed with zero words in
+> altera_cvp_send_block(), so nothing is read beyond the data. V1 devices
+> use a 4-byte block size and are not affected.
+> 
+> > Frankly speaking, I really think the image or the firmware should fix,
+> > you can't produce a image that the FW can't handle.
+> > 
+> 
+> The firmware side has been fixed: when the host terminates early, the
+> firmware now completes the session, reports CVP_CONFIG_ERROR, and
+> accepts a new configuration afterwards. But the CvP host interface
+> requires every block to be exactly 4096 bytes, and the driver currently
+> breaks that rule for the last block. With full blocks, a truncated
 
-Second, write_complete() detects a failed configuration by reading
-CVP_CONFIG_ERROR_LATCHED (bit 5 of the Uncorrectable Internal Error
-Status register). This bit is a sticky RW1CS copy of CVP_CONFIG_ERROR,
-set whenever CVP_CONFIG_ERROR rises in CvP mode. The driver never
-clears it, so after one failed configuration every later attempt is
-reported as failed, even with a good image. On newer devices it is
-also only reported on PCIe port 0, so an error on other ports goes
-unnoticed.
+No, it's not the driver's responsibility. If you want the rule, the
+image should obey the rule, otherwise it's a broken image.
 
-CVP_CONFIG_ERROR (bit 19 of the CvP Status register) is driven by the
-configuration firmware, which keeps it set until the next configuration
-starts, so it is still valid after teardown. As the latched bit is only
-a sticky copy of it, checking CVP_CONFIG_ERROR covers every error the
-latched bit reports. Use altera_cvp_chk_error(), which already checks
-CVP_CONFIG_ERROR for the optional checks in write(), for the STEP 16
-check as well.
+> image is rejected with CVP_CONFIG_ERROR and a good image can be loaded
+> afterwards. Without them, the firmware is left waiting for the rest of
+> the last block and the device cannot be reconfigured.
+> 
+> A truncated or corrupted image is input the driver can't rule out, so
+> it should report an error rather than leave the device stuck.
 
-Co-developed-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
----
-Changes in v3:
-- Take authorship, with Nazim as Co-developed-by, as the code changed
-  substantially.
-- Drop send_buf and the per-block memcpy(); zero-pad only the last block
-  in altera_cvp_send_block().
-- Reuse altera_cvp_chk_error() for the STEP 16 check instead of
-  duplicating it.
-- Rewrite the commit log to explain the 4096-byte block requirement and
-  the difference between the two error bits.
-
-Changes in v2:
-- Rebase from linux-fpga/for-next without code changes.
-
-v2: https://lore.kernel.org/all/3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com/
-v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
----
- drivers/fpga/altera-cvp.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
-index 103446465e0c..42febad9c4e4 100644
---- a/drivers/fpga/altera-cvp.c
-+++ b/drivers/fpga/altera-cvp.c
-@@ -297,6 +297,7 @@ static int altera_cvp_v2_wait_for_credit(struct fpga_manager *mgr,
- static int altera_cvp_send_block(struct altera_cvp_conf *conf,
- 				 const u32 *data, size_t len)
- {
-+	u32 block_words = conf->priv->block_size / sizeof(u32);
- 	u32 words = len / sizeof(u32);
- 	int i, remainder;
- 
-@@ -310,8 +311,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
- 
- 		memcpy(&word, data, remainder);
- 		conf->write_data(conf, word);
-+		words++;
- 	}
- 
-+	/*
-+	 * The CvP firmware only consumes whole blocks and stalls waiting
-+	 * for the rest of a short one, so pad the last block with zeros.
-+	 */
-+	for (; words < block_words; words++)
-+		conf->write_data(conf, 0);
-+
- 	return 0;
- }
- 
-@@ -550,19 +559,18 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
- 				     struct fpga_image_info *info)
- {
- 	struct altera_cvp_conf *conf = mgr->priv;
--	u32 mask, val;
-+	u32 mask;
- 	int ret;
- 
- 	ret = altera_cvp_recovery(mgr, info);
- 	if (ret)
- 		return ret;
- 
--	/* STEP 16 - check CVP_CONFIG_ERROR_LATCHED bit */
--	altera_read_config_dword(conf, VSE_UNCOR_ERR_STATUS, &val);
--	if (val & VSE_UNCOR_ERR_CVP_CFG_ERR) {
--		dev_err(&mgr->dev, "detected CVP_CONFIG_ERROR_LATCHED!\n");
--		return -EPROTO;
--	}
-+	/* STEP 16 - check CVP_CONFIG_ERROR bit */
-+	ret = altera_cvp_chk_error(mgr, conf->sent_packets *
-+				   conf->priv->block_size);
-+	if (ret)
-+		return ret;
- 
- 	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
- 	altera_cvp_disable_cvp_mode(conf);
--- 
-2.43.7
-
+The corrupted image are expected to fail, is it? As you said the
+firmware can already fail the case correctly. Why adding zero words?
