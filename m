@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874736;
-	b=N+w7JPcB8+CJSVYbG1gh8hLTMU8b0vbigcjDqxXWs6xLT+8To0V/Lf1ZL57QuKiV+Gq+
-	 ttSUjRBkMm130Np1ccsON0azQ8B6fw2ROIVDMdgRfopaKhUKG+0qukYCFnCnE2Z95jBPO
-	 3OEurkwchQFF8gWItHcFun6GQApNP0QFzUlGjoltohBQbTjRe43RFnK856/gTth5SE8Ey
-	 igtTidIl5WdvFoTOe8k4lkVs8EqFBVlxW+mbEo+qvBal+bBso9R78enzi6gbyymfkpkaO
-	 FCKwsiMFCfm8GZ2uExLHuaK0UE2C/txs66BCpxFElcrMfGtCp0Grk8QM16hZWJUZQCA==
+	t=1797875360;
+	b=cUqfz+PnvojXDo3M5xPaF9jkXaHvDwiMNNJyx+++912Zkl5xbZF9hArd/je5sEVrS22c
+	 K8Lmw26PWBA5SqirIIQFrYEzJLLXTdUnDdiTFWMXr7/Uy4HtOuVFFIOvqoccgoTWbaud2
+	 jxAyle6NI6KXaMHVP8fZjYhdH4YDmRrBBqSabNxBmIYsO0fu5ubyS6CkkOwVB82hiGK76
+	 subOo6jD6zYmXQ2S76dsgLGspplrvNKBz9lwdbYam48UFXeGLO6SwTrMvuQX7QL2OXaAQ
+	 tIsXjPUZsRGRullEdODlg7WJC/EvZTSGwXCHfNy2Xvlt5V2xH1ACSxcCGwZGoAaNJRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
-	b=vnI6NVW/G9Qub1N3qT1U57y6xo19j/rf91q+hUFq2jXHWOmt+qGzZU2DKLQnzIvYUMn0
-	 BDApXgP/BsTXxKivXoiB4C6/hlLC29W4/j2bTUt0faDUWrkket8XPdZujBNt4hUNtZp5l
-	 niGRHhTMmps5CuoU8iwytVvZ2x8lypgfUWyfZLT55AxjR+4e63YyIlKkJnUUWrN7wb7NJ
-	 56Ji8wXM4ZPYRSDzJBIDnSq6vBggTdOJ96jdxMbAUZzu+UO54Jl+I3q19ECZs+miCIp1Z
-	 8wYmfFoujVYNQP7Z2g8wdmlW3ztVifpWVGpDByglzB+qAx5w28M2wwtdqFH4gCAZE2g==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=NQfoVwLSG9u24e8rTicx9wXljBOfyRiA6569al0KqxQ=;
+	b=i5LY4Mddcp/v/HFtpbRhsTFO6QrgypW3XUwp3ATR2YNjCNdtm8duzM2BesnxNjLXApDp
+	 E97qmGHCc8UPkiwfKDw9K3XH4SLEl/J1/Y4Y/sYxxvJlpsY1mbhOsLRxj6dkHBjW58Jyo
+	 bI6UYxvPRyZDL2XGFbuLGqobMgflwPtQIygQKJXPgD658ezC599uKx6nFgQhaZQloNqqf
+	 1bHF62Z4Xp2doA8vzemSUt/3wuOdIX/1M36VUZ0UP5ZUYXafLJXkESEmjr1KTs4ooQMvl
+	 EFr4wTPBU7pphGk9hW+DUUQDbUApfA2MyH3tyLQifQwuIhAz1KYdUqBAhliA29c2HNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh1iVfBF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA60360B8300;
-	Mon, 21 Dec 2026 17:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D67E6075ADA;
+	Mon, 21 Dec 2026 17:49:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B31F000DA;
-	Mon, 21 Dec 2026 17:38:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh1iVfBF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704581F000DA;
+	Mon, 21 Dec 2026 17:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874736;
-	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
+	s=k20260515; t=1797875359;
+	bh=NQfoVwLSG9u24e8rTicx9wXljBOfyRiA6569al0KqxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JjIqzPFKUbxLk8BSY39kEwu7AKAe22U1/2X14ELnTFd7yYokGsmrgwNDbQpmw1Ogv
-	 VyTZqecFSn3OCoRJQhE/oHbyUx/pzpe3/WAivYbm7BFs12M+W+sTtqV8IK80gET4Eg
-	 qUu1IEIi1V12kEZ/zF3okWJAkd/R/RzYRrvz0DhYZdw3oKQ4P8Rj3chgWxV7oqgX5v
-	 8ktWHZSByxHY8qdkcyYz1bc1CqSPrQjBrFNMzOviKQcYUxWfKkBawn/mCbVkTYpFeS
-	 SoXBCVxx0GKja2e3m5kEfWMKwhdbZ1Nn9ES+hS12FMd0IcrmcZBuHnoGDVew5ryhqO
-	 H/CWReSmDbVhw==
+	b=Uh1iVfBFoMnUwjDhAeCJWGPiEaW7IBK0AYmtTbhOpLkGauqZwJBS/hj+xMQK/Jd2B
+	 4ZxxHWgu5dt33FTKmApsXmPRngMlTK1xC5PLTTtHHrfOiiREkmDi/ufVjuqyzdORui
+	 cEN/HXB+XFuQD4IHPWY5Nl1GqVcm50Xt2gJgzmrhS/oRpP2rHjiAI+h3G7xKUzjE5l
+	 s/d7+o9a5206K4hNrdWiQCd4whXsj8WxNZtyGy60MoyNZ+eG25kvBXw+HF+5+Fvv1x
+	 vMhQ5YYT49NpfwGmvyaHj5pLDiWsC0cWqY8OVs5K7aaZZhx5ydAj8BT1Z1tH4RF/el
+	 kAOyi5JZytQMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+Cc: Heiko Schocher <hs@nabladev.com>,
 	Xu Yilun <yilun.xu@intel.com>,
 	Xu Yilun <yilun.xu@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	mdf@kernel.org,
 	hao.wu@intel.com,
+	michal.simek@xilinx.com,
 	linux-fpga@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fpga: altera-cvp: Add helper to disable CvP mode
-Date: Mon, 21 Dec 2026 12:02:27 -0500
-Message-ID: <20261221171316.1184659-832-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] fpga: xilinx-selectmap: control CSI_B and RDWR_B during configuration
+Date: Mon, 21 Dec 2026 12:08:13 -0500
+Message-ID: <20261221171316.1184659-1178-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,247 +71,382 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+From: Heiko Schocher <hs@nabladev.com>
 
-[ Upstream commit 0dcfad56e527a0816f77b94d17ebf98130f1ae21 ]
+[ Upstream commit 4e3ca7189455e17295fc7c4966c18379dea786a1 ]
 
-Factor out the clearing of CVP_MODE and HIP_CLK_SEL in
-VSE_CVP_MODE_CTRL into altera_cvp_disable_cvp_mode() and use it for
-STEP 17 in altera_cvp_write_complete().
+The driver requests the optional CSI_B and RDWR_B GPIOs with
+GPIOD_OUT_HIGH and never touches them again. That flag carries a
+logical value, so both signals end up asserted from probe on, whatever
+polarity the device tree states, and they stay asserted for the
+lifetime of the device.
 
-No functional change. This prepares for reusing the helper in the
-teardown recovery path.
+Neither signal belongs to the driver's lifetime. CSI_B (Chip Select)
+selects the device on the SelectMAP port, RDWR_B (Read/Write) selects
+the transfer direction, so both belong to the data transfer. A device
+that is never deselected never lets go of the port, and a port pinned
+to write mode cannot be read back.
 
-Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Keep the two descriptors in the driver private data, request them
+deasserted, and assert them only around the configuration data
+transfer. RDWR_B is asserted first, UG470 describes in chapter
+"SelectMAP ABORT" that changing it while the device is selected aborts
+the configuration on the next CCLK.
+
+Signed-off-by: Heiko Schocher <hs@nabladev.com>
 Reviewed-by: Xu Yilun <yilun.xu@intel.com>
-Link: https://lore.kernel.org/r/20260923053233.10890-2-muhammad.nazim.amirul.nazle.asmade@altera.com
+Link: https://lore.kernel.org/r/20260909112200.13256-1-hs@nabladev.com
 Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: YES, but only together with its follow-up 093da48782df3.** On
-its own this commit changes nothing. Its only purpose is to provide the
-helper that the next patch in the series calls.
+**Backport the GPIO sequencing fix to the checked-out v7.3.6 tree, with
+a small adjustment to the GPIO writes.** The local driver leaves every
+GPIO-selected FPGA selected from probe onward. The author encountered
+this on a board with two FPGAs sharing one bus. Programming one
+independently requires deselecting the other. The candidate fixes that
+defect and applies cleanly. For stable, I would use
+`gpiod_set_value_cansleep()` and propagate GPIO errors. In a test of the
+submitted callback, a failed direction change still led to all three
+data bytes being written and a success return. [Local
+driver](/home/sasha/linux-cve/drivers/fpga/xilinx-selectmap.c:58) ·
+[Author’s hardware report](https://lore.kernel.org/r/fb783b51-d5cb-c2ae-
+9d26-11df39e40aa8@nabladev.com)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `fpga: altera-cvp:`, verb "Add helper". It moves
-  existing code into a function that later code can reuse.
-- **1.2 Tags:**
-  - Author: Nazim Amirul (Altera).
-  - Reviewed-by and committed by Xu Yilun, the FPGA maintainer.
-  - Link: `20260923053233.10890-2-...@altera.com`.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** It says outright "No functional change. This prepares
-  for reusing the helper in the teardown recovery path."
-- **1.4 Hidden fix?** No. This is a pure preparatory refactor.
-
-## Phase 2: Diff
-
-- **2.1 Scope:** one file, `drivers/fpga/altera-cvp.c`, +11/-4.
-  - Adds `altera_cvp_disable_cvp_mode()`.
-  - Changes `altera_cvp_write_complete()` to call it.
-- **2.2 STEP 17:** before, it did an inline read of `VSE_CVP_MODE_CTRL`,
-  cleared `HIP_CLK_SEL` and `CVP_MODE`, and wrote it back. After, the
-  helper does the same read, the same two clears and the same write. The
-  register access sequence is identical.
-- **2.3 Bug mechanism:** none. It is a refactor.
-- **2.4 Risk:** essentially zero. The helper is defined before its only
-  caller, so it cannot be flagged as an unused static function.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the STEP 17 lines come from 34d1dc17ce978 ("fpga
-  manager: Add Altera CvP driver", 2017, first in v4.14). The read/write
-  accessors came later via eb12511f0d47b. All of this is in v7.3.6.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Series:** this is patch 1/2 of "[PATCH v3 0/2] fpga: altera-cvp:
-  Retry teardown on CFG_RDY timeout". In linux-next, patch 2/2 is
-  093da48782df3, "fpga: altera-cvp: Retry teardown and reset CVP state
-  on failure".
-  - That patch adds `altera_cvp_recovery()`, which calls
-    `altera_cvp_disable_cvp_mode()`.
-  - Both `altera_cvp_write_init()` and `altera_cvp_write_complete()` are
-    switched over to use it.
-- **3.4 Author:** an Altera (vendor) engineer. These two patches are the
-  author's only commits under `drivers/fpga` in linux-next.
-- **3.5 Dependency:** `git apply --check` of 093da48782df3 **succeeds on
-  v7.3.6 without this commit**. The build would then fail on an
-  undeclared function. So the follow-up's dependency on this commit is
-  invisible at apply time, and the two must travel together.
-
-## Phase 4: Mailing list
-
-- **4.1 Revisions:** `b4 dig -a` finds the v3 series. v1 was posted
-  2026-06-18 and v2 2026-09-15.
-  - v3 split this helper out into its own preparatory patch.
-  - v3 also replaced v2's retry loop with a single retry.
-- **4.2 Review:** Xu Yilun replied to the cover letter on 2026-09-29
-  with Reviewed-by and "Applied to for-next". Moritz Fischer, Tom Rix
-  and linux-fpga were on Cc.
-- **4.3 Bug report:** the cover letter says: "After a bad bitstream, the
-  CFG_RDY poll at the end of teardown can time out because CVP_STATUS
-  gets stuck." There is no separate public bug report.
-- **4.4 / 4.5:** there were no NAKs and nobody proposed the series for
-  stable.
-
-## Phase 5: Code semantics
-
-- **5.1 Functions:** `altera_cvp_disable_cvp_mode()` (new) and
-  `altera_cvp_write_complete()`.
-- **5.2 Callers:** `write_complete` and `write_init` are
-  `fpga_manager_ops` callbacks. They are reached through the FPGA
-  manager core when a CvP bitstream is loaded, for example via fpga-
-  region or firmware loading.
-- **5.3 What the helper touches:** `altera_read_config_dword()` and
-  `altera_write_config_dword()`, which are PCI config-space accesses.
-- **5.4 The failure the follow-up fixes, traced through the code:**
-  1. A bad bitstream leaves `CFG_RDY` stuck.
-  2. On the next attempt, `write_init` sees `CFG_RDY` already set (lines
-     346-351) and calls `altera_cvp_teardown()`.
-  3. The poll for `CFG_RDY == 0` times out and an error is returned.
-  4. Every later reprogramming attempt fails the same way.
-- **5.5 Safety of the follow-up's recovery:** `write_init` re-sets
-  `HIP_CLK_SEL` and `CVP_MODE` at STEP 2 (lines 357-365) after teardown.
-  So clearing them during recovery is safe.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1:** all the affected code is present and unchanged since
-  2019/2021.
-- **6.2:** this commit applies cleanly, as checked with `git apply
-  --check`. 9da70a43b5fea, the commit that comes before it upstream, is
-  already in v7.3.6.
-- **6.3:** neither this commit nor 093da48782df3 is in this tree.
-
-## Phase 7: Subsystem
-
-- **7.1:** FPGA manager driver for Altera/Intel CvP over PCIe. This is a
-  peripheral driver, but it is used by deployed FPGA accelerator boards.
-- **7.2:** activity on this file is low.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** users of Altera CvP-capable FPGA cards.
-- **8.2 Trigger:** the follow-up's bug is hit by any failed or bad
-  bitstream load. After that, every reprogram attempt fails.
-- **8.3 Severity:** the device stays wedged for CvP reprogramming,
-  presumably until a reboot or reset (not verified). That is medium-high
-  for affected users. There is no crash or corruption.
-- **8.4 Risk vs benefit:**
-  - This commit: zero risk.
-  - The follow-up: low risk. It is about 25 lines and only runs after a
-    teardown timeout. In practice it repeats the STEP 17 clear and
-    retries once.
-
-## Phase 9: Synthesis
-
-**For:**
-- It is a required prerequisite for 093da48782df3.
-- That follow-up is a small, vendor-written, maintainer-reviewed
-  hardware-recovery workaround for a real failure: the FPGA cannot be
-  reprogrammed after a bad bitstream.
-- This commit is verifiably behaviour-neutral and applies cleanly.
-- The follow-up applies cleanly without it but would not build. Shipping
-  the follow-up alone would break the build.
-
-**Against:**
-- On its own it fixes nothing.
-- Nobody nominated the series for stable, and the maintainer queued it
-  for the next merge window rather than as an urgent fix.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Fixes a real bug | FAIL alone; PASS together with 093da48782df3 |
-| 3. Important issue | Through the follow-up: wedged hardware state,
-medium |
-| 4. Small and contained | PASS (+11/-4) |
-| 5. No new features or APIs | PASS (static helper only) |
-| 6. Applies to this tree | PASS |
+| 1.1 | `fpga: xilinx-selectmap`, verb **control**. Limit chip selection
+and write direction to configuration transfers. |
+| 1.2 | `Signed-off-by: Heiko Schocher <hs@nabladev.com>` · `Reviewed-
+by: Xu Yilun <yilun.xu@intel.com>` · `Link:
+https://lore.kernel.org/r/20260909112200.13256-1-hs@nabladev.com` ·
+`Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>`. These are all the
+trailers. |
+| 1.3 | The message identifies a lifetime error. `GPIOD_OUT_HIGH`
+requests logical assertion, and the driver never changes either line
+afterward. The FPGA stays selected and its port stays in write mode. The
+message gives no affected version, crash trace, or test result. |
+| 1.4 | This is a functional fix despite the neutral subject. The
+existing binding already describes both control pins. The change makes
+them perform their documented roles. [SelectMAP
+binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/fpga/xlnx,fpga-selectmap.yaml:52)
+|
 
-**Exception category:** the pair falls under hardware workaround.
+### Phase 2 — Diff
 
-**Decision:** YES, but only as a prerequisite, backported in the same
-batch as 093da48782df3 and ordered before it. If 093da48782df3 is not
-taken, this commit has no value and should be dropped with it.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/fpga/xilinx-selectmap.c`, **30 additions and
+9 deletions**. It changes the private structure,
+`xilinx_selectmap_probe()`, and `xilinx_selectmap_write()`. |
+| 2.2 | The private structure gains two descriptor pointers. Probe
+stores each optional descriptor and requests it deasserted. The write
+callback asserts `RDWR_B`, asserts `CSI_B`, writes the bytes, deasserts
+`CSI_B`, then deasserts `RDWR_B`. Probe still propagates acquisition
+errors. |
+| 2.3 | This is a hardware-protocol correctness bug. On a shared clock
+and data bus, permanently selected devices can both sample a write
+intended for one. The new order also respects the 7-series ABORT rule
+governing a direction change while selected. [Author’s explanation](http
+s://lore.kernel.org/r/6a489d2b-b5d1-0455-793f-f4100fd3b3d1@nabladev.com)
+· [AMD UG470, chapter 2](https://docs.amd.com/api/khub/documents/FOs3lXm
+lcWxBhTIFxVKyGA/content) |
+| 2.4 | The normal sequence is correct and narrowly scoped. Two details
+matter on v7.3.6. `gpiod_set_value()` warns for a GPIO controller that
+can sleep, and it returns errors that the candidate discards. A failed
+direction assertion therefore does not stop the byte loop. [Local GPIO
+implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:4037) |
 
-## Verification
+### Phase 3 — Git history
 
-- [Phase 1] Read the commit message: the author says "No functional
-  change", and there are no Fixes:, Cc: stable or Reported-by tags.
-- [Phase 2] Compared the diff line by line: the helper does the same
-  read, the same two clears and the same write as the old inline STEP
-  17.
-- [Phase 3] `git blame`: STEP 17 comes from 34d1dc17ce978 (2017, v4.14)
-  and eb12511f0d47b (2019), and the `CFG_RDY` teardown call in
-  `write_init` from 34d1dc17ce978.
-- [Phase 3] `git log linux-next/master -- drivers/fpga/altera-cvp.c`:
-  this commit is 0dcfad56e527a, followed by 093da48782df3. `git show
-  093da48782df3` confirms it calls `altera_cvp_disable_cvp_mode()`.
-- [Phase 3] `git log --author="Nazim Amirul" linux-next/master --
-  drivers/fpga`: only these two commits.
-- [Phase 3] `git apply --check` of 093da48782df3 alone on v7.3.6: rc=0.
-  That shows the dependency is not caught at apply time.
-- [Phase 4] `b4 dig -c 0dcfad56e527a -a`: v3 0/2 series. The cover
-  letter links v1 (2026-06-18) and v2 (2026-09-15).
-- [Phase 4] `b4 mbox` of the thread: Xu Yilun gave Reviewed-by and
-  "Applied to for-next" on 2026-09-29. Searched the mbox for "stable"
-  and "Fixes:": no matches.
-- [Phase 5] Read `altera_cvp_write_init()` in this tree: it re-sets
-  `HIP_CLK_SEL` and `CVP_MODE` after teardown, so the recovery is safe.
-- [Phase 6] `git describe HEAD` is v7.3.6. `git merge-base --is-ancestor
-  9da70a43b5fea HEAD` succeeds. `git apply --check` of this commit
-  succeeds.
-- UNVERIFIED: whether a wedged CvP state needs a full reboot or just a
-  PCIe reset to recover. No public bug report or user report was found.
-- UNVERIFIED: no compile test of this commit on v7.3.6. It is a trivial
-  static-function extraction.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both probe requests and the byte-write loop to
+Charles Perry’s `104712a0866f7`, the original driver. Ancestry checks
+place its first mainline release at **v6.10**. It is an ancestor of this
+checkout. |
+| 3.2 | The candidate has no `Fixes:` trailer. Blame and inspection of
+the introducing commit establish the origin independently. |
+| 3.3 | The local file history contains the driver introduction and
+`995832b2cebe6`, an include-file change. Neither changed the GPIO
+behavior after introduction. |
+| 3.4 | The author-filtered FPGA history found this candidate on the
+upstream branch and no earlier match under Heiko Schocher’s name in the
+local FPGA history. The local `MAINTAINERS` lists reviewer Xu Yilun as
+an FPGA manager maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:10279) |
+| 3.5 | No prerequisite commit was identified. The callbacks, descriptor
+API, and private data already exist. The local driver blob exactly
+matches the candidate’s parent. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v5 by patch ID. `-a` found v5 under its final
+subject. A broader author and subsystem search recovered **v1 through
+v5** under both subjects. Review corrected raw versus logical GPIO use
+and the explanation of polarity. Xu reviewed v5. The retrieved final
+thread contains no objection or stable nomination. [v5 submission and ch
+angelog](https://lore.kernel.org/r/20260909112200.13256-1-
+hs@nabladev.com) · [Xu’s
+review](https://lore.kernel.org/r/aq1270NA95AERKQp@yilunxu-
+OptiPlex-7050) |
+| 4.2 | `b4 dig -w` confirmed that the FPGA maintainers, GPIO reviewers,
+Michal Simek, and the FPGA, GPIO, ARM, and kernel mailing lists were
+included. Xu supplied the formal review. |
+| 4.3 | The author reported testing earlier revisions on an **AM625
+board with two Xilinx FPGAs on GPMC**. In later discussion he confirmed
+that two FPGAs were how he encountered the defect. The tested revisions
+differ from v5. I found no explicit hardware retest of v5 or independent
+tester report. [v3 test report](https://lore.kernel.org/r/20260727052218
+.4079979-1-hs@nabladev.com) · [Author’s follow-up](https://lore.kernel.o
+rg/r/fb783b51-d5cb-c2ae-9d26-11df39e40aa8@nabladev.com) |
+| 4.4 | This was one patch revised five times. Reviewers discussed
+simultaneous programming by separate managers. Xu asked the author to
+keep the fix focused on permanent assertion. The patch adds no shared-
+port lock. [Maintainer’s scope
+decision](https://lore.kernel.org/r/aqEAImnHDYWcOdc0@yilunxu-
+OptiPlex-7050) |
+| 4.5 | Direct lore HTML requests returned 403. Archive searches through
+`b4` recovered 23 submission and review messages. None had a stable
+recipient. Stable-list-specific queries returned no matches. I found no
+stable-specific technical objection. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are `xilinx_selectmap_probe()` and
+`xilinx_selectmap_write()`. |
+| 5.2 | The platform driver invokes probe. Probe installs the write
+callback. `xilinx_core_write()` calls it for image data, and
+`xilinx_core_write_complete()` calls it again for one-byte `0xff`
+padding writes while checking DONE. The proposed sequencing covers both
+paths. [Xilinx core](/home/sasha/linux-cve/drivers/fpga/xilinx-
+core.c:117) |
+| 5.3 | Probe allocates private state, maps the port, acquires the
+optional GPIOs, and registers the FPGA manager. The write callback
+brackets its existing `writeb()` loop with four logical GPIO operations.
+Gpiolib treats an absent optional descriptor as a successful no-op.
+[Descriptor validation](/home/sasha/linux-
+cve/drivers/gpio/gpiolib.c:385) |
+| 5.4 | A verified path is a device-tree FPGA-region overlay with
+`firmware-name` → `fpga_region_program_fpga()` → `fpga_mgr_load()` →
+Xilinx write callback. The manager supports a contiguous buffer or
+successive scatterlist chunks. UG470 permits pausing by deselecting the
+device. I did not establish a direct unprivileged userspace trigger.
+[Region notifier](/home/sasha/linux-cve/drivers/fpga/of-fpga-
+region.c:340) · [Manager write paths](/home/sasha/linux-
+cve/drivers/fpga/fpga-mgr.c:361) · [AMD UG470](https://docs.amd.com/api/
+khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content) |
+| 5.5 | The sibling Xilinx serial driver delegates transfers to SPI. The
+Altera passive-serial FPGA driver uses `gpiod_set_value_cansleep()` for
+its control GPIO. The local SelectMAP binding places no non-sleeping
+restriction on the optional pins. [Altera driver](/home/sasha/linux-
+cve/drivers/fpga/altera-ps-spi.c:114) · [SelectMAP
+binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/fpga/xlnx,fpga-selectmap.yaml:52)
+|
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`. The
+Makefile agrees. Both permanent assertions are present in the checkout.
+[Local probe](/home/sasha/linux-cve/drivers/fpga/xilinx-selectmap.c:58)
+|
+| 6.2 | The upstream diff passed `git apply --check`. The patched driver
+object also compiled against this tree with the GPIO API enabled for
+that translation unit. The checkout’s default `.config` disables FPGA
+and GPIOLIB, so this was an object build. |
+| 6.3 | The local write callback only emits bytes. File history and a
+targeted search found no equivalent pin sequencing fix. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** under the requested classification. The runtime
+change is confined to the Xilinx SelectMAP transport. The binding lists
+Spartan-7, Artix-7, Kintex-7, and Virtex-7 compatibles. |
+| 7.2 | The latest 20 local FPGA-subsystem commits show active
+maintenance, including fixes in Altera and Stratix drivers. The
+SelectMAP GPIO code itself traces unchanged to driver introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is boards using
+`CONFIG_FPGA_MGR_XILINX_SELECTMAP` with software-controlled selection or
+direction. The demonstrated failure concerns a shared bus.
+[Kconfig](/home/sasha/linux-cve/drivers/fpga/Kconfig:70) · [Board report
+](https://lore.kernel.org/r/20260721114258.3324794-1-hs@nabladev.com) |
+| 8.2 | Probe asserts the pins deterministically. Once both devices are
+selected, an ordinary programming operation for one exposes the other to
+the same bus cycles. This failure requires no concurrent programming or
+timing race. |
+| 8.3 | **HIGH for the affected board.** The operator loses the ability
+to target one FPGA independently. The evidence establishes a device-
+programming failure. It does not establish a kernel crash, persistent
+damage, or a security impact. |
+| 8.4 | **High benefit on affected boards, low implementation scope,
+concrete GPIO-access risk.** In a host test of the exact v5 write
+function, all 16 combinations of descriptor presence and polarity
+produced the expected sequence and bytes. When the simulated direction
+setter returned `-EIO`, the callback still issued three MMIO writes and
+returned zero. That finding supports checking the setter results in the
+backport. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a reported two-device failure, a verified local cause,
+vendor-documented signal order, maintainer review, and a clean apply.
+**Against taking the diff verbatim:** four unchecked GPIO operations and
+a verified warning condition on sleeping controllers. **Unresolved:**
+hardware testing of final v5, deployment count, and direct unprivileged
+reachability. |
+| 9.2 | **1. Correct and tested — FAIL for the verbatim diff.** Normal
+sequencing passed the host test, but the injected GPIO failure produced
+false success. **2. Real user bug — PASS.** The author encountered it on
+hardware. **3. Important issue — PASS.** It prevents independent FPGA
+programming. **4. Small and contained — PASS.** One driver, +30/−9. **5.
+No new feature or API — PASS.** It corrects existing control pins and
+adds no readback interface. **6. Local applicability — PASS.** Exact
+preimage, clean apply, successful object build. |
+| 9.3 | No exception is needed. This is a correctness fix for an
+existing hardware interface. |
+| 9.4 | The technical merit supports backporting to **v7.3.6**. Preserve
+the proposed pin order, use the sleep-capable setter in this programming
+path, and report failed pin transitions so a failed setup cannot proceed
+to data writes. |
+
+### Verification
+
+- **Phase 1:** Located upstream commit
+  `4e3ca7189455e17295fc7c4966c18379dea786a1` by path and subject. Read
+  its complete message and trailers.
+- **Phase 2:** Compared both Git blobs and `git show --numstat`. Checked
+  probe flags, active-low inversion, optional-descriptor handling,
+  setter return type, and the sleeping-controller warning in local
+  gpiolib.
+- **Phase 3:** Ran line-limited blame, inspected the introducing commit,
+  checked release and `HEAD` ancestry, and searched path-limited file,
+  author, and function history. Checked Xu’s role in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v5 mbox
+  and the earlier revision threads. Compared their GPIO operations and
+  test claims. Direct HTML access failed. The archive searches supplied
+  the review evidence.
+- **Phase 5:** Traced platform probe, both `core->write` callers, mapped
+  and scatterlist loading, the overlay notifier, and the manager lock.
+  Checked sibling drivers, the DT binding, and UG470’s selection,
+  direction, and non-continuous-loading rules.
+- **Phase 6:** Checked the tag, Makefile, local configuration, preimage
+  hash, clean application, and file history. Built an isolated patched
+  object and confirmed it references the real GPIO setter.
+- **Phase 7:** Read the driver’s Kconfig and match table, then inspected
+  the latest 20 path-limited FPGA commits.
+- **Phase 8:** Compiled and ran the exact candidate write callback
+  against simulated GPIO and MMIO operations. Verified the 16 normal
+  cases and the ignored `-EIO`. These were host tests. Final-v5 board
+  testing remains unverified.
+- **Phase 9:** Compared those results with the checked-out stable rules.
+  The recommendation rests on the local defect and reported board
+  impact. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
 **YES**
 
- drivers/fpga/altera-cvp.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/fpga/xilinx-selectmap.c | 39 +++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
-index 070c025ee2154..99aa078e94cfe 100644
---- a/drivers/fpga/altera-cvp.c
-+++ b/drivers/fpga/altera-cvp.c
-@@ -280,6 +280,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
+diff --git a/drivers/fpga/xilinx-selectmap.c b/drivers/fpga/xilinx-selectmap.c
+index d0cbb5fdfe3ac..ff167b23fdeda 100644
+--- a/drivers/fpga/xilinx-selectmap.c
++++ b/drivers/fpga/xilinx-selectmap.c
+@@ -19,6 +19,8 @@
+ struct xilinx_selectmap_conf {
+ 	struct xilinx_fpga_core core;
+ 	void __iomem *base;
++	struct gpio_desc *csi_b;
++	struct gpio_desc *rdwr_b;
+ };
+ 
+ #define to_xilinx_selectmap_conf(obj) \
+@@ -30,16 +32,28 @@ static int xilinx_selectmap_write(struct xilinx_fpga_core *core,
+ 	struct xilinx_selectmap_conf *conf = to_xilinx_selectmap_conf(core);
+ 	size_t i;
+ 
++	/*
++	 * Select this device and put its SelectMAP port into write mode.
++	 *
++	 * RDWR_B is set before CSI_B. UG470 describes in chapter
++	 * "SelectMAP ABORT" that changing RDWR_B while the device is
++	 * selected aborts the configuration on the next CCLK.
++	 */
++	gpiod_set_value(conf->rdwr_b, 1);
++	gpiod_set_value(conf->csi_b, 1);
++
+ 	for (i = 0; i < count; ++i)
+ 		writeb(buf[i], conf->base);
+ 
++	gpiod_set_value(conf->csi_b, 0);
++	gpiod_set_value(conf->rdwr_b, 0);
++
  	return 0;
  }
  
-+static void altera_cvp_disable_cvp_mode(struct altera_cvp_conf *conf)
-+{
-+	u32 val;
-+
-+	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
-+	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
-+	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
-+	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
-+}
-+
- static int altera_cvp_teardown(struct fpga_manager *mgr,
- 			       struct fpga_image_info *info)
+ static int xilinx_selectmap_probe(struct platform_device *pdev)
  {
-@@ -498,10 +508,7 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
- 	}
+ 	struct xilinx_selectmap_conf *conf;
+-	struct gpio_desc *gpio;
+ 	void __iomem *base;
  
- 	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
--	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
--	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
--	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
--	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
-+	altera_cvp_disable_cvp_mode(conf);
+ 	conf = devm_kzalloc(&pdev->dev, sizeof(*conf), GFP_KERNEL);
+@@ -55,16 +69,23 @@ static int xilinx_selectmap_probe(struct platform_device *pdev)
+ 				     "ioremap error\n");
+ 	conf->base = base;
  
- 	/* STEP 18 - poll PLD_CLK_IN_USE and USER_MODE bits */
- 	mask = VSE_CVP_STATUS_PLD_CLK_IN_USE | VSE_CVP_STATUS_USERMODE;
+-	/* CSI_B is active low */
+-	gpio = devm_gpiod_get_optional(&pdev->dev, "csi", GPIOD_OUT_HIGH);
+-	if (IS_ERR(gpio))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(gpio),
++	/*
++	 * Request both signals deasserted, so a device sharing the SelectMAP
++	 * bus with others stays off that bus until its bitstream is written.
++	 *
++	 * The value in the gpiod flags is logical, gpiolib drives the line
++	 * high for GPIOD_OUT_LOW when the firmware describes it active low.
++	 */
++	conf->csi_b = devm_gpiod_get_optional(&pdev->dev, "csi",
++					      GPIOD_OUT_LOW);
++	if (IS_ERR(conf->csi_b))
++		return dev_err_probe(&pdev->dev, PTR_ERR(conf->csi_b),
+ 				     "Failed to get CSI_B gpio\n");
+ 
+-	/* RDWR_B is active low */
+-	gpio = devm_gpiod_get_optional(&pdev->dev, "rdwr", GPIOD_OUT_HIGH);
+-	if (IS_ERR(gpio))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(gpio),
++	conf->rdwr_b = devm_gpiod_get_optional(&pdev->dev, "rdwr",
++					       GPIOD_OUT_LOW);
++	if (IS_ERR(conf->rdwr_b))
++		return dev_err_probe(&pdev->dev, PTR_ERR(conf->rdwr_b),
+ 				     "Failed to get RDWR_B gpio\n");
+ 
+ 	return xilinx_core_probe(&conf->core);
 -- 
 2.53.0
 
