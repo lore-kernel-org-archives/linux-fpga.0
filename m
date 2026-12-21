@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797401457;
-	b=zbYK+I4GBiPu3ZzbveCfbL8m9UgsQMWJBOaZdxPHnxEAbgZMFI0wLhxoRvzokaVi6M+p
-	 /FbHgWSpENGcMig1wDsEYRaRcteukq0sfTvVOBGUpdG0L/WJIGUOy7UvURVEE/66eT9/z
-	 S3Id2OAq0qvmgfJrvwh2T8nE4Si4uCYnxNFtuXjESnZV/OojSmG1spyCGVLqP7CVaaHsG
-	 WF5K9fgsgr3YqHPQpe1I72EM3FSv+FGHlrRujbAdOf/FErRzAo1+nOZ5gs3bSIpije9YI
-	 0zvatzPTYq0hhPhMY+jyL64t9cP905Ku7r3Tx3nQm87kCLnaOZGS4o0/4VFFXPRu+Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401457;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BfuCYHhlyOrH1kwA0ILZ1XX5ACedLfOaUz6LGWhK418=;
-	b=u9GJOba3vw/hb2OwcxCl0eoD4um8kyI08asKborb6GvOPS0/LATu8pDbnIJpmeoICOkL
-	 8CnnKrSqbufRU4A4bQpaSBFPfVlsdy8/9EVsEiJDNN4+8COeAuH7z5sMAIiekNnxfkZgl
-	 2iSEXuGZU/o1xhbRaVP62sDfAArXE6MDRpljkZ2vQ/sYSrcaOWsVWVzqTvtXYOlTKCkpL
-	 RxES23Af1gJxMtlA0VRvhU9AHrgwajgkldV/9XRXIOlHJ79biDBAqacKXteHNfEMXKpMG
-	 L4nEHuSGi7qTy2yvqBc9YJprdpXqn51rob7P61jpJIItmyezl2bpn6R24pmRS4Sa0gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=r8zvi24+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.22
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010022.outbound.protection.outlook.com [52.101.61.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874736;
+	b=N+w7JPcB8+CJSVYbG1gh8hLTMU8b0vbigcjDqxXWs6xLT+8To0V/Lf1ZL57QuKiV+Gq+
+	 ttSUjRBkMm130Np1ccsON0azQ8B6fw2ROIVDMdgRfopaKhUKG+0qukYCFnCnE2Z95jBPO
+	 3OEurkwchQFF8gWItHcFun6GQApNP0QFzUlGjoltohBQbTjRe43RFnK856/gTth5SE8Ey
+	 igtTidIl5WdvFoTOe8k4lkVs8EqFBVlxW+mbEo+qvBal+bBso9R78enzi6gbyymfkpkaO
+	 FCKwsiMFCfm8GZ2uExLHuaK0UE2C/txs66BCpxFElcrMfGtCp0Grk8QM16hZWJUZQCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874736;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
+	b=vnI6NVW/G9Qub1N3qT1U57y6xo19j/rf91q+hUFq2jXHWOmt+qGzZU2DKLQnzIvYUMn0
+	 BDApXgP/BsTXxKivXoiB4C6/hlLC29W4/j2bTUt0faDUWrkket8XPdZujBNt4hUNtZp5l
+	 niGRHhTMmps5CuoU8iwytVvZ2x8lypgfUWyfZLT55AxjR+4e63YyIlKkJnUUWrN7wb7NJ
+	 56Ji8wXM4ZPYRSDzJBIDnSq6vBggTdOJ96jdxMbAUZzu+UO54Jl+I3q19ECZs+miCIp1Z
+	 8wYmfFoujVYNQP7Z2g8wdmlW3ztVifpWVGpDByglzB+qAx5w28M2wwtdqFH4gCAZE2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904E1606A31D;
-	Wed, 16 Dec 2026 06:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA60360B8300;
+	Mon, 21 Dec 2026 17:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=r8zvi24+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KmveXj3yOMXtPhhdLF/4pglCyO/dFLMSuCK6ypE9supRICabFjTqI3r8RQQylzs0SSnGha0z8Uu87EAuP30VdM0HT2TyFAUsrb8auE75yvJPicbt9opyQPSvp5zCRXUmwr73BcI29xQ6G4M0IVsiy9j+EL7I5eZ3FclNuqev8SDpFy4puFD4sernTNa2w1Sua3zU5TB+6QDcY27K3a/SYwK/9yGOYEP5pbrydawKL6JxRva6xcweUIZsEep2auUvHcViswDtgV+8/GhdhQCWvlVqZpjAJXT37+G6zSXYM1zndqTYyBSbn7UZK+zYut1dKOfCjHVBupdmTlBOXlqrvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BfuCYHhlyOrH1kwA0ILZ1XX5ACedLfOaUz6LGWhK418=;
- b=FNBWTc3dDyLrYhbyLQBZXPnUatnJkW3xuag+OnrLh+Xl4SQxO01Y20zfQ8f2IJfXBIr0AyDOtt5fTVFVHk6zI4xUmryPTN4q2XEkj4fCvlBCXs7hxWyfm6RRFh+NySh6wgtePlv/fMxYqdz2lz137ET0xPf8gEYpLFbx16iYNdnypFdND9d1wx1QDk0qyewpKPs2zEOmg9YgeLTLnx5aI6jzWP820+dKIbFkFyRhw9zqSKnAinNNZGsFVDgL83AfGAvG0k3uA0IMuFAK4WniB0mIQWYwEXUQvf/E6ayd9j/pyjwWxzijB5FBnrkrH8cDESAptjNJ5T62gG0LdHt78g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BfuCYHhlyOrH1kwA0ILZ1XX5ACedLfOaUz6LGWhK418=;
- b=r8zvi24+PVSZJz9sCVVYEcsGAIZ6Vi/aufGV0w7Yh1m5IPOS8rhDeL1OLodDwiEH6x85FjphjTfoZRKOljIJjLWrM7pz0sNpQd5uFhccbiwxg+lSgqRc8ONWcCF9sEymD9mURk1oo4I7IrViq2DO3BqSRhfRamIDNOWEbgf53aPns0n6ty8A/3vmEHtYVhOz13GWqomb5ea/WTZdlrtIBXf5mUf3Cycerld6LbA3EwhZ7P698MCEoZNuGmQ73x44Ikq51wDw+jMzIzAzbw81UqEh1h2Kq3bYRt8cp5XtwbtVEdYBGwhySzP211pg5G8mOk+IE/gjSSNBDe6sMRIO2Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
- by CO1PR03MB5668.namprd03.prod.outlook.com (2603:10b6:303:6e::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 06:10:52 +0000
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 06:10:52 +0000
-Message-ID: <7ead0977-850d-4f45-bcb6-af825eab2edd@altera.com>
-Date: Wed, 16 Dec 2026 14:10:46 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] fpga: altera-cvp: Handle truncated bitstream
-From: "NG, TZE YEE" <tze.yee.ng@altera.com>
-To: Moritz Fischer <mdf@kernel.org>, Xu Yilun <yilun.xu@intel.com>,
- Tom Rix <trix@redhat.com>, linux-fpga@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261202082654.91189-1-tze.yee.ng@altera.com>
-Content-Language: en-US
-In-Reply-To: <20261202082654.91189-1-tze.yee.ng@altera.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI3PR02CA0001.apcprd02.prod.outlook.com
- (2603:1096:4:295::8) To SJ0PR03MB5950.namprd03.prod.outlook.com
- (2603:10b6:a03:2d3::20)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjIqzPFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B31F000DA;
+	Mon, 21 Dec 2026 17:38:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874736;
+	bh=+92yLoWO6rFZ3JIaCalny2nPgKkIufWXzvzUF/fjtyk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JjIqzPFKUbxLk8BSY39kEwu7AKAe22U1/2X14ELnTFd7yYokGsmrgwNDbQpmw1Ogv
+	 VyTZqecFSn3OCoRJQhE/oHbyUx/pzpe3/WAivYbm7BFs12M+W+sTtqV8IK80gET4Eg
+	 qUu1IEIi1V12kEZ/zF3okWJAkd/R/RzYRrvz0DhYZdw3oKQ4P8Rj3chgWxV7oqgX5v
+	 8ktWHZSByxHY8qdkcyYz1bc1CqSPrQjBrFNMzOviKQcYUxWfKkBawn/mCbVkTYpFeS
+	 SoXBCVxx0GKja2e3m5kEfWMKwhdbZ1Nn9ES+hS12FMd0IcrmcZBuHnoGDVew5ryhqO
+	 H/CWReSmDbVhw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+	Xu Yilun <yilun.xu@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	mdf@kernel.org,
+	hao.wu@intel.com,
+	linux-fpga@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] fpga: altera-cvp: Add helper to disable CvP mode
+Date: Mon, 21 Dec 2026 12:02:27 -0500
+Message-ID: <20261221171316.1184659-832-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-fpga@vger.kernel.org
 List-Id: <linux-fpga.vger.kernel.org>
 List-Post: <mailto:linux-fpga@vger.kernel.org>
@@ -98,189 +66,250 @@ List-Unsubscribe: <mailto:linux-fpga+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fpga+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|CO1PR03MB5668:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80925ceb-d6a4-4331-86bb-08df5b3b564c
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|22082099003|18002099003|55112099003|10067099003|261022075727099003|260925021911599003|260925021311599003|260925022911599003|261022113327099003|261021121427099003|261021130227099003|261026140227099003|261021135927099003|261022105027099003|261026135527099003|261022115727099003|261026121527099003|261026130827099003|261021123027099003|261021133027099003|261028144727099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|261009221227099003;
-X-Microsoft-Antispam-Message-Info:
-	MBpWahaGB566gg5ypNWQ3uoY5z3xoiopNqPBMbv137vsFETIUulixsrgZicHb4kKF5lAw84Lc7x5z3UUNgA6wNVQt/ENwILP2gwTE8xS2fv0yZVdEnamJu36+JpvO7tGXoRXA2I3Tzr14BkMUXqYOs3mG/Y2TbrzFHOSt/b9rLrX7qRh8khHomXO3WS83OEBm4VS7mnVw0m8BCgVsKnTaZp3Hdvuz7G5iyCWr9eNL8zLOFIhVD3w1G/wQrPZmqyr66OBIZ197E+ITtyWskFoEZ4Q6+6qvo3nnFDyRhIw01veSYO8ZFYSH/peCq5K0ppgcKykk5LKgKsgZvSSApeOuW4gtrENjb8+2/T5jcdouz7a5hxt9w/bXf76Il6PuCna5tCKWGeQg6Yc1cKFPlkr4yPhsQKcUYVGP5341VJZOeht5NkdL2zVXRaXjei33/7hk778Pg66Xb27DN7vC25Y2QoKDjYHVX7QDemwNLljkUBjvL+LgVBmS/FR1m32HWz5a6iuXZ572pO2Wo+dD1snK32Tc2mojsak9CLqJxu3pbK2EsKGCUPJdDqqCkmlELj1/BQ0g8PT8W73QwWqD+bAsXYCx7KnUvjmAi3VOvjNXQg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(22082099003)(18002099003)(55112099003)(10067099003)(261022075727099003)(260925021911599003)(260925021311599003)(260925022911599003)(261022113327099003)(261021121427099003)(261021130227099003)(261026140227099003)(261021135927099003)(261022105027099003)(261026135527099003)(261022115727099003)(261026121527099003)(261026130827099003)(261021123027099003)(261021133027099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(261009221227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?c0pyREU5aC83a2Mxcnd1K1BuMldQVVZJa3RuN1E1QWpiZWpYWWVlT0xreFk1?=
- =?utf-8?B?RnVOUHVjZmpkTkwvMWxRanNyUGx1cmZCdXo5bmlGRUQ1VUY3YXJ4NjZ2dzhw?=
- =?utf-8?B?M1FaZS9QaDB2Vlh5eTJ3ZVhneGM0UURDRVM0TkVoSnB3RkRlZ24wRUlJT0Nx?=
- =?utf-8?B?OWh6aFZ5NGc1NXU0M3Fuam1jOHFVSkZMRUw1VXJjaDJUV3pSV0hjc3NQRm1V?=
- =?utf-8?B?eVZ4elhsYUJwZkxNM3VUK3J5RTN6MHN2WDZqdmI4ZlA3T0ZMUldkb1Rlb3FC?=
- =?utf-8?B?dWVHOWRiMU9hQmdheUlzS3Q3eHdoMmpsZWVueXlGSmtibndKSlNqV2p1SkRD?=
- =?utf-8?B?bDVFZE9EUlpsYmpzdi96QjFyVXgxeG9ibDBmbFlXSjZFMlZ2NzArbTV1bHBM?=
- =?utf-8?B?dkF1TFhLemp6VTZOMkJxMDY0Vm9hRDJZa21qRHByTDUrVTNrNnhVdXhaNDVx?=
- =?utf-8?B?SFlGTG10YllyZ2IrYWtoRU02Q2JKVU4vSUFnYUlkMVVkTzI0ejNBNTlnQmh5?=
- =?utf-8?B?cVR1dTAxNTB5U0M3ZTJlV3dwYUU0MXgxcGlWWnlhNGxBcUpENHhuMmtXZmhQ?=
- =?utf-8?B?RzFVVUlvOWxWZ3BHdzdRV3JzT01EU25JTkFPenM2R091M04ra1RwYVU1cjNu?=
- =?utf-8?B?cFd4VXl6MnUxcjhVYW1seGJpWS9DQmNXekxCUjJjR205dHR6aFZwc0NuVTdB?=
- =?utf-8?B?UFVDeWVLSUxuUldLU3BpVjJUS3dvUWQwSmVXNHBnM3J1UkY1dzBIZytqVGx6?=
- =?utf-8?B?V0xySjVBL0RIczd1MmNNTjFuYnZ5Ny9pZmRjaFhHNlZaUDBZZFdxT3BIM3JZ?=
- =?utf-8?B?bkJuSHg4WDJTbWJOK3NPTUlnUS9KSWRhSzQreThwODVUcUVMeUNDOEEwbWlh?=
- =?utf-8?B?L0VkOFFPd05vNEFQN0FzMUc3WXMrbnV0UGd3VUNsY00wTUE1eGFhUFFVSXlP?=
- =?utf-8?B?NjZMU3Z0cEcwejJZcFczcTVHRUZMbnJyanMzMGMvUExMRW9NWGFIQ2I2dWNZ?=
- =?utf-8?B?NEEyeWlQUzRQdEhTVEhGNys4VlR5M0pVRkViemdVeHVvL0tNSXVDZ3IyeE1j?=
- =?utf-8?B?alZoZ1lHbndyc253blM3VXcvSEVwTVBMdUc3Z09jN1Y2ZnpnSVZWL0xSeUgy?=
- =?utf-8?B?eU1EdGRoazJGSlpmNkk0b282QnN0NktkYU9mZEJzbTd2Sk1OZG4zVnhQbkRz?=
- =?utf-8?B?TTV5ZnlFcjR3NXNFVFNrVGZ6UXhHV2ZPRDZmakRaN2VTQ29ORU51WFFwN3lr?=
- =?utf-8?B?NHYrZTN5UWxjY1BoTUpTNW5lL2tGcEtxUnlodFYyT045akJIYUdQRnNoUVdL?=
- =?utf-8?B?ZHpoQnF2RHRTWkRaamNDcWkwRzN1Q0FnekNZTFZLbFpadW1oaXhyTFYrSXRz?=
- =?utf-8?B?VEpITFJ6YzExOSt5WHZQMTd2dU5YRGp2WnNxWU1EeEtudmhHdC9kSHJBRlFT?=
- =?utf-8?B?WU9VSk9sUWpBZ0FjdFE1Y3QyQjhkL0xiUzBhb1JXU3BqbGpBcDNmSXhMMWVm?=
- =?utf-8?B?TDNFdEw4eG9RRmxEc2lzNkV3WDduZjJSbTYwOHVXbUw1SUE0OGU1QXJUeHdV?=
- =?utf-8?B?aHN3YU5VRjVBK3hpTFBPVU12Z1k3azJpT0wwLy9xSHJUczNNNEdyUkJuV3Zn?=
- =?utf-8?B?YWFIdXZpYzN6aWhYMUt4aHAwQ3IwR0FzQTcvMkxQeHZyWTJCTXdvOEUxMkRF?=
- =?utf-8?B?UmcrSHgwdUk2cUlVWVBzRk5oVkx2ZjB0cUVhZVhUSEt2L3pDZjRDUnZVQld4?=
- =?utf-8?B?WXBHV2RLb3I2LzhVU2dGZXBLZEhDZWw2SFRpMkVPZjRKdXk0bkpXUUcxMCtm?=
- =?utf-8?B?LzNJbHJmUURVK1JqNG9xWjhHTDJzSkl0Nm9qWWs5d2FteVFHZ2hLcjR1UzZE?=
- =?utf-8?B?MUFNT1NlUlZ6SEkreWk2SmtROC91SXo1S3BTenJhZ3h5clNzaGNVYUhvNEZJ?=
- =?utf-8?B?TlFjcVYyRG9BM0tpY0ZUUkdBZ1kyb3FpQzZiN0c0VkJ1QWY5ZkNRcFRzSXRj?=
- =?utf-8?B?Qm8vaWtiQVZpUXAxbHRldm5DdTBLT1I3VEtVaVBwZU5nSG13bFkvcDRpeTMy?=
- =?utf-8?B?UkhMQkxudEJlb2NHZU13a3NzUDdOaGxKMGxuSzIrR25OQkdwSTVCNXlRSUhI?=
- =?utf-8?B?UEVaZUROc2NMUTFOMFhNUm5UdWlxeDJFRDZ1S09NNTlTRTVPOEtpSTN0Smxk?=
- =?utf-8?B?WndrV2NyNk9VNGZZenRkNUNnWGs0VHIvVS9TeEFzMjJWU1RKTVRhSnFsWVZh?=
- =?utf-8?B?RmYxOFhDN25DV2MrS0FHaVBJM0pIRXdmZkVQR2gxMkluNWhVV2QxVVhBVk93?=
- =?utf-8?B?NmhXcjN5TGh3cFRHWjNadWpaenhwaVNNMGR0SnRTODB1ZTBNYk0ydz09?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80925ceb-d6a4-4331-86bb-08df5b3b564c
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:10:52.2287
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qd612AsD1J6HsDGMrhKehzu210iLvvbmxYBZM7BGEyK3khY/btMY+AhPHkge3UuKBqlQodEua+vFIfhcGJVIbw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR03MB5668
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-Gentle ping on this patch. Any chance for a review when you have time?
+[ Upstream commit 0dcfad56e527a0816f77b94d17ebf98130f1ae21 ]
 
-Thanks,
-Tze Yee
+Factor out the clearing of CVP_MODE and HIP_CLK_SEL in
+VSE_CVP_MODE_CTRL into altera_cvp_disable_cvp_mode() and use it for
+STEP 17 in altera_cvp_write_complete().
 
-On 2/12/2026 4:26 pm, tze.yee.ng@altera.com wrote:
-> From: Tze Yee Ng <tze.yee.ng@altera.com>
-> 
-> Recovering from a truncated bitstream fails on CvP V2 devices for two
-> reasons.
-> 
-> First, the CvP firmware moves data internally in 4096-byte blocks, one
-> block per TX credit, and requires the host to send exactly 4096 bytes
-> per block. Sending less leaves the firmware DMA waiting for the rest of
-> the block, so configuration stalls. The driver sends the last block
-> with only the remaining bytes, so this happens whenever the image size
-> is not a multiple of 4096 bytes (e.g. 4096 + 1), which is typical of a
-> truncated bitstream. Pad the last block with zero words up to the block
-> size in altera_cvp_send_block(). Full blocks are still sent directly
-> from the caller's buffer, so no copy is needed. V1 devices use a 4-byte
-> block size, which the existing trailing-byte handling already fills, so
-> they are not affected.
-> 
-> Second, write_complete() detects a failed configuration by reading
-> CVP_CONFIG_ERROR_LATCHED (bit 5 of the Uncorrectable Internal Error
-> Status register). This bit is a sticky RW1CS copy of CVP_CONFIG_ERROR,
-> set whenever CVP_CONFIG_ERROR rises in CvP mode. The driver never
-> clears it, so after one failed configuration every later attempt is
-> reported as failed, even with a good image. On newer devices it is
-> also only reported on PCIe port 0, so an error on other ports goes
-> unnoticed.
-> 
-> CVP_CONFIG_ERROR (bit 19 of the CvP Status register) is driven by the
-> configuration firmware, which keeps it set until the next configuration
-> starts, so it is still valid after teardown. As the latched bit is only
-> a sticky copy of it, checking CVP_CONFIG_ERROR covers every error the
-> latched bit reports. Use altera_cvp_chk_error(), which already checks
-> CVP_CONFIG_ERROR for the optional checks in write(), for the STEP 16
-> check as well.
-> 
-> Co-developed-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-> Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
-> ---
-> Changes in v3:
-> - Take authorship, with Nazim as Co-developed-by, as the code changed
->    substantially.
-> - Drop send_buf and the per-block memcpy(); zero-pad only the last block
->    in altera_cvp_send_block().
-> - Reuse altera_cvp_chk_error() for the STEP 16 check instead of
->    duplicating it.
-> - Rewrite the commit log to explain the 4096-byte block requirement and
->    the difference between the two error bits.
-> 
-> Changes in v2:
-> - Rebase from linux-fpga/for-next without code changes.
-> 
-> v2: https://lore.kernel.org/all/3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com/
-> v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
-> ---
->   drivers/fpga/altera-cvp.c | 22 +++++++++++++++-------
->   1 file changed, 15 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
-> index 103446465e0c..42febad9c4e4 100644
-> --- a/drivers/fpga/altera-cvp.c
-> +++ b/drivers/fpga/altera-cvp.c
-> @@ -297,6 +297,7 @@ static int altera_cvp_v2_wait_for_credit(struct fpga_manager *mgr,
->   static int altera_cvp_send_block(struct altera_cvp_conf *conf,
->   				 const u32 *data, size_t len)
->   {
-> +	u32 block_words = conf->priv->block_size / sizeof(u32);
->   	u32 words = len / sizeof(u32);
->   	int i, remainder;
->   
-> @@ -310,8 +311,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
->   
->   		memcpy(&word, data, remainder);
->   		conf->write_data(conf, word);
-> +		words++;
->   	}
->   
-> +	/*
-> +	 * The CvP firmware only consumes whole blocks and stalls waiting
-> +	 * for the rest of a short one, so pad the last block with zeros.
-> +	 */
-> +	for (; words < block_words; words++)
-> +		conf->write_data(conf, 0);
-> +
->   	return 0;
->   }
->   
-> @@ -550,19 +559,18 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
->   				     struct fpga_image_info *info)
->   {
->   	struct altera_cvp_conf *conf = mgr->priv;
-> -	u32 mask, val;
-> +	u32 mask;
->   	int ret;
->   
->   	ret = altera_cvp_recovery(mgr, info);
->   	if (ret)
->   		return ret;
->   
-> -	/* STEP 16 - check CVP_CONFIG_ERROR_LATCHED bit */
-> -	altera_read_config_dword(conf, VSE_UNCOR_ERR_STATUS, &val);
-> -	if (val & VSE_UNCOR_ERR_CVP_CFG_ERR) {
-> -		dev_err(&mgr->dev, "detected CVP_CONFIG_ERROR_LATCHED!\n");
-> -		return -EPROTO;
-> -	}
-> +	/* STEP 16 - check CVP_CONFIG_ERROR bit */
-> +	ret = altera_cvp_chk_error(mgr, conf->sent_packets *
-> +				   conf->priv->block_size);
-> +	if (ret)
-> +		return ret;
->   
->   	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
->   	altera_cvp_disable_cvp_mode(conf);
+No functional change. This prepares for reusing the helper in the
+teardown recovery path.
+
+Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Reviewed-by: Xu Yilun <yilun.xu@intel.com>
+Link: https://lore.kernel.org/r/20260923053233.10890-2-muhammad.nazim.amirul.nazle.asmade@altera.com
+Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Verdict: YES, but only together with its follow-up 093da48782df3.** On
+its own this commit changes nothing. Its only purpose is to provide the
+helper that the next patch in the series calls.
+
+## Phase 1: Commit message
+
+- **1.1 Subject:** `fpga: altera-cvp:`, verb "Add helper". It moves
+  existing code into a function that later code can reuse.
+- **1.2 Tags:**
+  - Author: Nazim Amirul (Altera).
+  - Reviewed-by and committed by Xu Yilun, the FPGA maintainer.
+  - Link: `20260923053233.10890-2-...@altera.com`.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** It says outright "No functional change. This prepares
+  for reusing the helper in the teardown recovery path."
+- **1.4 Hidden fix?** No. This is a pure preparatory refactor.
+
+## Phase 2: Diff
+
+- **2.1 Scope:** one file, `drivers/fpga/altera-cvp.c`, +11/-4.
+  - Adds `altera_cvp_disable_cvp_mode()`.
+  - Changes `altera_cvp_write_complete()` to call it.
+- **2.2 STEP 17:** before, it did an inline read of `VSE_CVP_MODE_CTRL`,
+  cleared `HIP_CLK_SEL` and `CVP_MODE`, and wrote it back. After, the
+  helper does the same read, the same two clears and the same write. The
+  register access sequence is identical.
+- **2.3 Bug mechanism:** none. It is a refactor.
+- **2.4 Risk:** essentially zero. The helper is defined before its only
+  caller, so it cannot be flagged as an unused static function.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** the STEP 17 lines come from 34d1dc17ce978 ("fpga
+  manager: Add Altera CvP driver", 2017, first in v4.14). The read/write
+  accessors came later via eb12511f0d47b. All of this is in v7.3.6.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Series:** this is patch 1/2 of "[PATCH v3 0/2] fpga: altera-cvp:
+  Retry teardown on CFG_RDY timeout". In linux-next, patch 2/2 is
+  093da48782df3, "fpga: altera-cvp: Retry teardown and reset CVP state
+  on failure".
+  - That patch adds `altera_cvp_recovery()`, which calls
+    `altera_cvp_disable_cvp_mode()`.
+  - Both `altera_cvp_write_init()` and `altera_cvp_write_complete()` are
+    switched over to use it.
+- **3.4 Author:** an Altera (vendor) engineer. These two patches are the
+  author's only commits under `drivers/fpga` in linux-next.
+- **3.5 Dependency:** `git apply --check` of 093da48782df3 **succeeds on
+  v7.3.6 without this commit**. The build would then fail on an
+  undeclared function. So the follow-up's dependency on this commit is
+  invisible at apply time, and the two must travel together.
+
+## Phase 4: Mailing list
+
+- **4.1 Revisions:** `b4 dig -a` finds the v3 series. v1 was posted
+  2026-06-18 and v2 2026-09-15.
+  - v3 split this helper out into its own preparatory patch.
+  - v3 also replaced v2's retry loop with a single retry.
+- **4.2 Review:** Xu Yilun replied to the cover letter on 2026-09-29
+  with Reviewed-by and "Applied to for-next". Moritz Fischer, Tom Rix
+  and linux-fpga were on Cc.
+- **4.3 Bug report:** the cover letter says: "After a bad bitstream, the
+  CFG_RDY poll at the end of teardown can time out because CVP_STATUS
+  gets stuck." There is no separate public bug report.
+- **4.4 / 4.5:** there were no NAKs and nobody proposed the series for
+  stable.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions:** `altera_cvp_disable_cvp_mode()` (new) and
+  `altera_cvp_write_complete()`.
+- **5.2 Callers:** `write_complete` and `write_init` are
+  `fpga_manager_ops` callbacks. They are reached through the FPGA
+  manager core when a CvP bitstream is loaded, for example via fpga-
+  region or firmware loading.
+- **5.3 What the helper touches:** `altera_read_config_dword()` and
+  `altera_write_config_dword()`, which are PCI config-space accesses.
+- **5.4 The failure the follow-up fixes, traced through the code:**
+  1. A bad bitstream leaves `CFG_RDY` stuck.
+  2. On the next attempt, `write_init` sees `CFG_RDY` already set (lines
+     346-351) and calls `altera_cvp_teardown()`.
+  3. The poll for `CFG_RDY == 0` times out and an error is returned.
+  4. Every later reprogramming attempt fails the same way.
+- **5.5 Safety of the follow-up's recovery:** `write_init` re-sets
+  `HIP_CLK_SEL` and `CVP_MODE` at STEP 2 (lines 357-365) after teardown.
+  So clearing them during recovery is safe.
+
+## Phase 6: This tree (v7.3.6)
+
+- **6.1:** all the affected code is present and unchanged since
+  2019/2021.
+- **6.2:** this commit applies cleanly, as checked with `git apply
+  --check`. 9da70a43b5fea, the commit that comes before it upstream, is
+  already in v7.3.6.
+- **6.3:** neither this commit nor 093da48782df3 is in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1:** FPGA manager driver for Altera/Intel CvP over PCIe. This is a
+  peripheral driver, but it is used by deployed FPGA accelerator boards.
+- **7.2:** activity on this file is low.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** users of Altera CvP-capable FPGA cards.
+- **8.2 Trigger:** the follow-up's bug is hit by any failed or bad
+  bitstream load. After that, every reprogram attempt fails.
+- **8.3 Severity:** the device stays wedged for CvP reprogramming,
+  presumably until a reboot or reset (not verified). That is medium-high
+  for affected users. There is no crash or corruption.
+- **8.4 Risk vs benefit:**
+  - This commit: zero risk.
+  - The follow-up: low risk. It is about 25 lines and only runs after a
+    teardown timeout. In practice it repeats the STEP 17 clear and
+    retries once.
+
+## Phase 9: Synthesis
+
+**For:**
+- It is a required prerequisite for 093da48782df3.
+- That follow-up is a small, vendor-written, maintainer-reviewed
+  hardware-recovery workaround for a real failure: the FPGA cannot be
+  reprogrammed after a bad bitstream.
+- This commit is verifiably behaviour-neutral and applies cleanly.
+- The follow-up applies cleanly without it but would not build. Shipping
+  the follow-up alone would break the build.
+
+**Against:**
+- On its own it fixes nothing.
+- Nobody nominated the series for stable, and the maintainer queued it
+  for the next merge window rather than as an urgent fix.
+
+**Stable rules checklist:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct | PASS |
+| 2. Fixes a real bug | FAIL alone; PASS together with 093da48782df3 |
+| 3. Important issue | Through the follow-up: wedged hardware state,
+medium |
+| 4. Small and contained | PASS (+11/-4) |
+| 5. No new features or APIs | PASS (static helper only) |
+| 6. Applies to this tree | PASS |
+
+**Exception category:** the pair falls under hardware workaround.
+
+**Decision:** YES, but only as a prerequisite, backported in the same
+batch as 093da48782df3 and ordered before it. If 093da48782df3 is not
+taken, this commit has no value and should be dropped with it.
+
+## Verification
+
+- [Phase 1] Read the commit message: the author says "No functional
+  change", and there are no Fixes:, Cc: stable or Reported-by tags.
+- [Phase 2] Compared the diff line by line: the helper does the same
+  read, the same two clears and the same write as the old inline STEP
+  17.
+- [Phase 3] `git blame`: STEP 17 comes from 34d1dc17ce978 (2017, v4.14)
+  and eb12511f0d47b (2019), and the `CFG_RDY` teardown call in
+  `write_init` from 34d1dc17ce978.
+- [Phase 3] `git log linux-next/master -- drivers/fpga/altera-cvp.c`:
+  this commit is 0dcfad56e527a, followed by 093da48782df3. `git show
+  093da48782df3` confirms it calls `altera_cvp_disable_cvp_mode()`.
+- [Phase 3] `git log --author="Nazim Amirul" linux-next/master --
+  drivers/fpga`: only these two commits.
+- [Phase 3] `git apply --check` of 093da48782df3 alone on v7.3.6: rc=0.
+  That shows the dependency is not caught at apply time.
+- [Phase 4] `b4 dig -c 0dcfad56e527a -a`: v3 0/2 series. The cover
+  letter links v1 (2026-06-18) and v2 (2026-09-15).
+- [Phase 4] `b4 mbox` of the thread: Xu Yilun gave Reviewed-by and
+  "Applied to for-next" on 2026-09-29. Searched the mbox for "stable"
+  and "Fixes:": no matches.
+- [Phase 5] Read `altera_cvp_write_init()` in this tree: it re-sets
+  `HIP_CLK_SEL` and `CVP_MODE` after teardown, so the recovery is safe.
+- [Phase 6] `git describe HEAD` is v7.3.6. `git merge-base --is-ancestor
+  9da70a43b5fea HEAD` succeeds. `git apply --check` of this commit
+  succeeds.
+- UNVERIFIED: whether a wedged CvP state needs a full reboot or just a
+  PCIe reset to recover. No public bug report or user report was found.
+- UNVERIFIED: no compile test of this commit on v7.3.6. It is a trivial
+  static-function extraction.
+
+**YES**
+
+ drivers/fpga/altera-cvp.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
+index 070c025ee2154..99aa078e94cfe 100644
+--- a/drivers/fpga/altera-cvp.c
++++ b/drivers/fpga/altera-cvp.c
+@@ -280,6 +280,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
+ 	return 0;
+ }
+ 
++static void altera_cvp_disable_cvp_mode(struct altera_cvp_conf *conf)
++{
++	u32 val;
++
++	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
++	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
++	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
++	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
++}
++
+ static int altera_cvp_teardown(struct fpga_manager *mgr,
+ 			       struct fpga_image_info *info)
+ {
+@@ -498,10 +508,7 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
+ 	}
+ 
+ 	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
+-	altera_read_config_dword(conf, VSE_CVP_MODE_CTRL, &val);
+-	val &= ~VSE_CVP_MODE_CTRL_HIP_CLK_SEL;
+-	val &= ~VSE_CVP_MODE_CTRL_CVP_MODE;
+-	altera_write_config_dword(conf, VSE_CVP_MODE_CTRL, val);
++	altera_cvp_disable_cvp_mode(conf);
+ 
+ 	/* STEP 18 - poll PLD_CLK_IN_USE and USER_MODE bits */
+ 	mask = VSE_CVP_STATUS_PLD_CLK_IN_USE | VSE_CVP_STATUS_USERMODE;
+-- 
+2.53.0
 
