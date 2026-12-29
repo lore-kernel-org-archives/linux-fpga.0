@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174004;
-	b=r/yYzlYxUtPtsybvIGSdFPKZQV88tPy1DeCwCPlRW6GeIgltXWI0FnMUamNiMqFaNg3W
-	 NxXWAXdrX7EnIV+uo9SCbeaHXb61z1Wig20rVFfP1fejzBQ0LSq+qS5tcEFRk47xZjwTN
-	 oHkJZMUh8J7r++9tHSsacjSoC5rE+7qOIO+0SprcODxXq8vBZ+PrdpInv031tlMP/XZzg
-	 /kTaR03YF3ouuPGNvFlQ5/7kWnyVRiaCos84pIGczqDULo6h8f569FSWdZ5171RrJFsfE
-	 qCrnuVWFH3RU/PC7phnSJJF3NRW1nbj9ztAS6eB5eEzkt3SBw7BENF/bdDrU4aisLoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174004;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=AFqSjAaFEQeYq93JP5vvLy95cjxg5DgabdeqBjqucjs=;
-	b=GIR31yhUP1X6zbmwh8Dxsq7C/3WWuv82BZsTbDVrGlXfeAuFd8KMsofrAcFyLuvLRbq4
-	 1N+qJ+rdN7RKRI6bgilrLWVgjDLEhiX/9FK2TGvuAUZsDkkleQGXjEYNHsc7x3bi5tsdt
-	 66PqcSibRSbnekJh/YNC2VFkLsHhkCkCuzORfuy4G9opqJTVHVDk8r9LEcYOUO3Tce9SD
-	 sp3TZKSp1KjrLt91EKeeBRaVzdeBxKxvDqheO9hS5/rGCbDWfzt4kaUHRxAUfjkOMG+0H
-	 XVQP4AtaXKacYs51/a/eX4XY8hl3IDmLZ71mh60J/xd1W8wULrLB/j1YBKAmDgkhLWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b5yaf+5U;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798508932;
+	b=G2yGW7baUoDYJC2FKjsPoH+/zT7hJmq5UOUsRSfzl1lYNxQD3oxJKzkKyGIJZpW40TF0
+	 Sg3aTld+DSF5dkkhgmPWh1T6oaiunkuCFm1tYh/ek+I06ijhNWOYRQVgoi1Q2QUE99E/f
+	 U8zSBkej7gQjQLoleUPCw1ANp3nrdmJVNq9oDXV86sWDsxxdv5Qg7kgtfASB9TRZG/8kZ
+	 W5CrR9n7VqjMnI8FlhhXgfgsy5gfxTnMmuVngxSYaMFi7M7TAUmDFoA0J0cDwXLYwMZ5+
+	 EsvxRaKQWmHfcCm15iZUQsxYgx4N9ZSt1NQI+t6j7sgkIeKd49xNkqH5Gp8TD0gDsXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508932;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qMVkbxYxaUg9tVGEHjtVF55xZTqw9U+YdATLLDCO3EM=;
+	b=RRx2A5U4OM5nFBikNGkD5l1rPz44YB8R6o9E09mnWFF8gZQEOxleJxePyQMdItTLrvhy
+	 NwjOo/tgfCbvIpuigdDnBz7fRGPlDU+0wPGHdNnTBKDQXfD0ZoFYiV36xx6OjR1MUNtkT
+	 kvbUGI/JZcbVE9gqqv+nLeXgxL6bV5pHQJJF6dDbfJeR0N6pnnGjb/BRA32ORuA153xbG
+	 xTrJ/GgPbQXZb7ckKZpDDVC0RrykR1k+Yes3cWpscSa4wvagMk7V/0dEL4/gbm1goJHid
+	 fOegK925Xpqow3R9JHeKMZ1eqSDUVGsatW5C5BE+TZqHaiFcD8ZSFZ8n7vg3OAZPJwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=EsWKUCBV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.20
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011020.outbound.protection.outlook.com [40.107.208.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29125606A31A;
-	Fri, 25 Dec 2026 04:46:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29125606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8271B606A31F;
+	Tue, 29 Dec 2026 01:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8271B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b5yaf+5U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798174003; x=1829710003;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=AFqSjAaFEQeYq93JP5vvLy95cjxg5DgabdeqBjqucjs=;
-  b=b5yaf+5UEQbJzGs/mHEF40J0DUqT8zWO59hvjdnR16gqBWz2EZdWSUoE
-   SrQhWmY35UpZuibm2rAmc7JJ46RuUUM0iQtDwwTzTkZ1gN4dQNzYudyK1
-   qiNGqTBUblMrPGR48OwPEKq/5pHLJQeaT3fKRDYM8RCVdtXWvbk5hD/x3
-   xb6jmRj/XqCYC826i0rVR8kV5ak2Pjv0vS/YN43W1aqL0Ucm2snvWVqNK
-   egrdPx8FD5eCW3llxFnioC8EuH9FMa36rm3AZyRyJjM7OJKsG+xDQQRAV
-   fRRW6tNGvYRBAMX/7hygHx+v0PAyxHILjYPMMdJZM6I4a4zL744UxlOwY
-   Q==;
-X-CSE-ConnectionGUID: GUMNb/UzRGqjgMXar01/ZQ==
-X-CSE-MsgGUID: fbK2VxXGQ0CyRafjzps93Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7133015"
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7133015"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 20:46:42 -0800
-X-CSE-ConnectionGUID: G8yWxkGWS8W4tiSdhvupkw==
-X-CSE-MsgGUID: DZoLmb3JRFST/Y/PYuJDSg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="11247656"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa010.jf.intel.com with ESMTP; 24 Dec 2026 20:46:41 -0800
-Date: Fri, 25 Dec 2026 12:32:33 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Ionut Nechita (Wind River)" <ionut.nechita@windriver.com>
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=EsWKUCBV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JbADSF865TC11AuRpbXbDx28g3lgcbxEIGHkgPBsTlepUFB08BOtU0hfrqza1PSFu5CKICeJiBjjxQR7xfH3IpoRnZxalSN1IhnG1MtQhZjL1jAgDsCBL93id4FZJK8fdWsC8DFM05OCgL339iUOtLUctiWcRRZn1oRL+b7WGL4QW+dhUg0GHTsAZUM9UE57rTvbrcsAjdJ/zGNk3O8guQj7jVVEZWWo8uIf70fqZlhiAbs5nil4Gb+qRZshURzMuQMEz09LFD1NrLmS5Rn+Gocz2TjHuXXXEJW3I45QVfxwzdZvXzE1TG0rgIk/jTReJY1yH2YHYgB80uvGGushag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qMVkbxYxaUg9tVGEHjtVF55xZTqw9U+YdATLLDCO3EM=;
+ b=yEiQqiCmtCL2fD2dd1wJQWDTmQnrHwLj5/JagzcFqAGiOULlqNadWYhJUF6PyqP/mCXmiPtzaXADXk/Pq9IOc0B0ixB7NUldTPSj/TN12VtEBMHN/L+FGwLa0zPerWis/aJhPduuRlYvp5JuN7sEBw3UttqxXILsxmnps+4Ws5p3bFsd2e8jMwUpKmqy/Y7ZnqjSjUeWfNyBSHxZthW59BNib09rmjaKHIvHxmN/G/2YDLwnQD5o2CJSy9xzwqBahdP2nSC+oLPKvxlbq2dE7VRSaT5v4sYFeKWH8i/2DAB9RwTPSHUylsWX4BsNchrrWurEZMv2LlppEiM422Dcrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qMVkbxYxaUg9tVGEHjtVF55xZTqw9U+YdATLLDCO3EM=;
+ b=EsWKUCBVZWIM06T3RTGV+8sdZK0kM2s2yZ/uDMwrioUXPEH8Q4awVOB49vtrUwSt7EHbhRsJiSloKlAojlKNU/o8TpU89Zx6jhPgvB7/USS+OznXDe6/EBOgsqyfJnjg5FwnUoIXSgxWH/lzW3FHqwhfGv95uP9JZEtNqwsOgvmmxh1mPa/420yCBGFhNbDI1wB72kwolD4NtytnxNBMR/mmbifEQ8GI2ARRhSciUwrI2vTH+PnjW+s2dlNpQxA3UfaN/21Vn+iylmtY8uchFP04jndTG7/aT0992NU7TS4uyaUvnceH6KazmaGHlBhQHP4hHlsz95aL7pSnrtrH0w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
+ by BN8PR03MB5076.namprd03.prod.outlook.com (2603:10b6:408:7a::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 01:48:49 +0000
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 01:48:49 +0000
+Message-ID: <5442c78f-a229-4374-8af1-0a60ce43f33f@altera.com>
+Date: Tue, 29 Dec 2026 09:48:44 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] fpga: altera-cvp: Handle truncated bitstream with
+ padding buffer
+To: Xu Yilun <yilun.xu@linux.intel.com>
 Cc: Moritz Fischer <mdf@kernel.org>, Xu Yilun <yilun.xu@intel.com>,
-	Tom Rix <trix@redhat.com>, Peter Colberg <peter.colberg@intel.com>,
-	linux-fpga@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 1/2] fpga: dfl: sync device file operations with
- feature device removal
-Message-ID: <ay3x4dYn7NhiT1De@yilunxu-OptiPlex-7050>
-References: <20261130182132.56809-1-ionut.nechita@windriver.com>
- <20261130182132.56809-2-ionut.nechita@windriver.com>
+ Tom Rix <trix@redhat.com>, linux-fpga@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com>
+ <awriD1uAiBgmq0Rk@yilunxu-OptiPlex-7050>
+ <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
+ <axATq9NJip66ac8Y@yilunxu-OptiPlex-7050>
+ <bfdd3c1a-70e4-4839-873b-ca21e488ebc7@altera.com>
+ <ay3iZiJ/TviKTYGX@yilunxu-OptiPlex-7050>
+Content-Language: en-US
+From: "NG, TZE YEE" <tze.yee.ng@altera.com>
+In-Reply-To: <ay3iZiJ/TviKTYGX@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0265.namprd03.prod.outlook.com
+ (2603:10b6:a03:3a0::30) To SJ0PR03MB5950.namprd03.prod.outlook.com
+ (2603:10b6:a03:2d3::20)
 X-Mailing-List: linux-fpga@vger.kernel.org
 List-Id: <linux-fpga.vger.kernel.org>
 List-Post: <mailto:linux-fpga@vger.kernel.org>
@@ -81,484 +105,128 @@ List-Unsubscribe: <mailto:linux-fpga+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-fpga+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130182132.56809-2-ionut.nechita@windriver.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|BN8PR03MB5076:EE_
+X-MS-Office365-Filtering-Correlation-Id: b273ffd1-de96-4fc0-0b79-08df654de1e3
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|18002099003|22082099003|55112099003|10067099003|261026121527099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261022115727099003|261026140227099003|261028144727099003|6133799003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	8yfstvAsZGjbsyMCfYjqb7tyzSPgtIhvM9yqkE3sswAI+chDA7ZZgaktDlczATnF2eMm+y1MHk8fB08aO9hDguJ9VtXdxq9Plhp/tWBJ1wgGwnHaCjri5gDL7tQgNJfulagNz1P1kkHag/DMKCgSdPPcWsZ14W2dHHhQGNkSU/kUBtSVVVc70pqzCf0rh7GgBs20/yznE//ntqb0/I4vG49mgGCfubv9U53Hmtz2P3vGV4OTSixaxKrX3lrWsgKnsPWttB2MO7mnEM+RHB3eeolBK/0kkEONdTresfSepnPbCfgaitE766p5b5A+64JU46nC0+NlnYAbclztsGs2f+IOa3gu+07aA5vyv67NE4aojuq0WsTLTM9zRFfQbaNQpgypBxd1LeFUvXTIpCwbHqjQcriHpJ9i4Y7u7borK8Nws1NH8TIjPLC/7tLnnWwhY0fZ7zAwtpBdqjctvRkes6qJzlxJXRYyqzkV7AuxMAayke/R272iFIxMaR9MCkIspCBWNLx/5FRVLiz3veNwZck7g3CZ4VZ1yIZU6JZOWy/aA03feLbH8maM3XOvqzJFKyK4iAhXZuvTBIFn7W9pxum28l54hCs2u5bVLzJcimgV9TtuSkIUMz6Fr4tOd7M5Uj+gWOqQA5SJ9F164K1vXnRogtSHq5S/f6DpzgadzXs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(55112099003)(10067099003)(261026121527099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261022115727099003)(261026140227099003)(261028144727099003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ajNHNE9rSjdkZ1NMSTEvOGlZblJkR3hnbVF0eUUwOE9WWUNZMWRaeTdPenQ3?=
+ =?utf-8?B?NVR5NHFLSjdtYzY2S29BMmh1VmUyY2hJWksrZ0JnZEdYQWFxbXo3ajlZdmkz?=
+ =?utf-8?B?aWFVT0V5aGs0VGpTZmJNdWhSQXBaWkJoeXIxU2dtNG9Oa09xU0hrQzkxRmcx?=
+ =?utf-8?B?MEt4eEwzcUFJZ0hHOHdMZDJaM2UxRDVFcWVaU0RKNllaUVRTSFplbkVLMElZ?=
+ =?utf-8?B?YTdDSnBKN1VMcG4yQ3UrNnBpbzJxWm8zMndic0NvM2NhZTJRRDBGUDlQTVpw?=
+ =?utf-8?B?ZGNxQm5kUk8rdGtPREhDL05VSkFwZWxoeGpjM0crVTV3YlFzOW53UTl2ZjZD?=
+ =?utf-8?B?QWJLRDJDYXBkTmVkKzBvQUhDRWN6Nm9kWXNmbWtvUDRLZ1I0dmhsQndjd0di?=
+ =?utf-8?B?QlJzS3hDY2NiSzY5bjBIMlY3YjhaclFBRlFuRHo2QUZIRit5OXZEcXgwQnpK?=
+ =?utf-8?B?dDZ4RkIwb1NSTUVSbDBXNHFMU1VGU1JuSGlMcVB4VmVScFgzL00xMjhvaHE4?=
+ =?utf-8?B?NFlPZUl4MUdTUEZJNEhkQmRLMXpENTFpMDVZekZleHZTcTZ3K3NoQXlPS2Rx?=
+ =?utf-8?B?YmVvRmVzM3RqVzJIdy83Wkk3MUN3V3RWOVdCdDBBdGU2enQwOEU0czZWTGE0?=
+ =?utf-8?B?Z3VjY2h2MnRqRUZubDJEUGhpeUxnMkxnUEJrK0QzOFVRVjJjWmZnOWUycUlF?=
+ =?utf-8?B?bDRnYUY2ZE8za0Q2bDlzeEFuWTlBSTlHZEsxYmhjMTB6NTJHZnhLMnZvU0xK?=
+ =?utf-8?B?S3NkMHBqdm1xdEt1QiswQmlIdmJmSklrTTVyTW15VG9wY2VsaWFDNW5FWW1o?=
+ =?utf-8?B?RzBybm5DZTVyRzBOQlFGbnVlR2dMRWNtMVNnMjZLUTNTSlpoZFpiRGxoNWxB?=
+ =?utf-8?B?dzR1aXJnSS9Fd3l2c1lyTk5MUENZK2pndkxEay9XdjBuWmVBN3d1V2NlNEpV?=
+ =?utf-8?B?cjVSVnlseFJMY2JKMFViVHQ5L2NseFdFZWdPRkVhOGhOKzVrNzFEQzFUMWMv?=
+ =?utf-8?B?Zk54bEpYNFQyNllMZmt4cWVWV2tOTXloNURHTldqQ2RPaWE3NWV3R2pTOU8y?=
+ =?utf-8?B?MVdaZ1g3c1dLRlRKY0xJdDNhM05aSWdCeVNPaFFrZjFJV2dTbVNqdXBuSm4y?=
+ =?utf-8?B?bHI0UHVoc2MwMGNRQ2FaeSthbzRrQmIxNTh2TFdkejN2Tm5EdllvT3RDeHpK?=
+ =?utf-8?B?eGFVenEyRm9MUUZ6NFl5UDRHVnYzOGpMZmhCS0JmdHRINlBvbkorREx6QTl1?=
+ =?utf-8?B?UW85YU5zVDNHZnVjQlJlU2JDdC9YS1l6T1owYXlsaXZ6TGxXdmV2Q2JzVkp0?=
+ =?utf-8?B?T0Q2YmlyWGcvaFdpY3U5UzU1N05GSWlUVTNROUhDRVUyc3R4a09CcnJFaVFP?=
+ =?utf-8?B?N3o3Qk5GMmI1dVFOODNrcldFay9zd2owd3dHbm1pVjZ1aTNJZDlJRm00TFFB?=
+ =?utf-8?B?SWNlMzZGTVNCVkdESlJEVEZGallxaTRKQTRpZ0xXeHZZY2gxTTdENzFKYUdV?=
+ =?utf-8?B?bDRsUFM4NXdZYVdQM2pQVXR3TVRpaWpSTWpTazZIZWd6c2pUM1AxTzV0MFIw?=
+ =?utf-8?B?M2l4ellmbFZocGo4LzhlM3hjS3JSZVJ0bXNlQkJzUTlHVjNsNEh4MGlJT1VC?=
+ =?utf-8?B?cmZTeUpOTUordSt2ZGhFWkNDd1RkblI4cmlzdmZkdElEWE9KNFQzSUQ4dEZ2?=
+ =?utf-8?B?SG1HOXBVei93Q3FjcUNNaXFSckQ3T3pzdlZqL3lLUG9MWmw5K05Ec0Z5cjNU?=
+ =?utf-8?B?VzNsMWVVajhtS0tNL0htc0czR1pTVjh6WjNNYml0dlJnczJYbzVpUGgvUHJ3?=
+ =?utf-8?B?OGhQU1ZKRDIzTlBFelRVazBkcXVZVHIvZm1PSTMweHJnYjVBcHgyZER3TGJi?=
+ =?utf-8?B?ZThUazZwUUVhMFJFclo3dUtUQmhIenhSTnVrQVVlSDVmWEs2K1VCV0xabDZP?=
+ =?utf-8?B?SzZaOWQ1Z2RNRjI3RXJHMmp1cGtLVGxGaDRacVlOUUtJV0tmLzJoN3VPMUcz?=
+ =?utf-8?B?eUZqS1lwKzZldCtFRTVycm5sL0xlaUhQdTNHcnBPZnBQclMvMGhSRnBYMUxK?=
+ =?utf-8?B?eUI1YW5XRkhndEJpZUNJZmh4M3FmZlJyT3FycmVmWG96YUVqRUFiMTZxa1Ru?=
+ =?utf-8?B?Yy9rSENKMEp5dFJ4b2lpTWRxcTYzM09hc21MbmN1SHdXTHpFT0RpQ3p0OUxY?=
+ =?utf-8?B?VjFsejBUWlVUUy94U0tRYTh2NGlzaFNCYTUvN0p2OWtJL2NZU3FCTUhaT2Zj?=
+ =?utf-8?B?YW9jc1pxejUyd1FGMEk1NWcvNXRXLzVneThyb0ZUZEFqVWN5VmdZTE9jQzhz?=
+ =?utf-8?B?dTZuTTNTU2JLOUZoM3l0UVU3dlYrSmpQTzRPcnBUZU9IdXRsdE5wZz09?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b273ffd1-de96-4fc0-0b79-08df654de1e3
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:48:49.0385
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NsUhfKaYxOA7bJjp5ZtCBgW367sPuhkImzD/nd+TfyTYkBZ1nxlg6GmfLUSIBkECV29bPsdnrCZwUCPV+MgqrA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8PR03MB5076
 
-On Mon, Nov 30, 2026 at 08:21:31PM +0200, Ionut Nechita (Wind River) wrote:
-> From: Ionut Nechita <ionut.nechita@windriver.com>
-> 
-> The device file of an FME or a port can stay open after its feature
-> device is removed, for example when the card is removed for an FPGA
-> image reload. The file operations keep using the feature device data,
-> which is allocated with devm on the parent PCI device and freed when
-> dfl-pci is unbound, so a later ioctl, mmap or release() accesses freed
-> memory. Nothing orders the operations in progress against the removal
-> either.
-> 
-> Add a rw_semaphore to the feature platform data, which an open file
-> keeps alive, and hold it for read around the file operations. When the
+Hi Yilun,
 
-I don't think this is a good idea. Try to make things simple, not to add
-runtime overhead for an exit-time cornor case. The target is only to
-make cdev file & pci driver lifecycle sync, no need to sync on every
-file operation.
+On 25/12/2026 11:26 am, Xu Yilun wrote:
+>>> The corrupted image are expected to fail, is it? As you said the
+>>> firmware can already fail the case correctly. Why adding zero words?
+>>
+>> Yes, a broken image is expected to fail, and the padding does not make
+>> it pass.
+>>
+>> The rule is on the transfer between the host and the device, not on the
+>> image. The CvP specification says:
+>>
+>>    The device transfers data between internal elements in exactly 4096
+>>    byte blocks. [...] the internal FIFO sizes combined with the Credit
+>>    Tracking Mechanism [...] drive the requirement that transfers occur in
+>>    4096 byte blocks. Sending less than 4096 bytes at a time can result in
+>>    a CVP stall due to a DMA waiting for completion.
+>>
+>> This is a hardware requirement of the CvP host interface, set by the
+>> device's internal FIFO sizes and credit tracking. The driver splits the
+>> image into blocks and sends one block per credit, so keeping every block
+>> at 4096 bytes is the driver's job, whatever the image contains. Today
+>> the driver sends the last block with only the remaining bytes, which
+>> breaks this requirement whenever the image size is not a multiple of
+>> 4096.
+>>
+>> The firmware can only fail an image on data it receives. A short last
+>> block can leave its DMA waiting for the rest of the block, as the
+>> specification describes, so the firmware may never raise
+>> CVP_CONFIG_ERROR and the device cannot be reconfigured. With the zero
+>> words, the firmware receives a full block, finds the image is bad and
+>> raises CVP_CONFIG_ERROR.
+> 
+> The driver has found a broken image, it makes it look like a good image
+> and give the firmware an intelligent test, why?
+> 
+>>
+>> Valid images are always a multiple of 4096 bytes, so the padding never
+>> triggers for them. The driver already zero-fills the last 1-3 bytes up
+>> to a full word; this extends it to a full block.
+> 
+> OK. You said a valid image are alway aligned, so I believe any padding
+> is a mistake.
 
-> cdev ops are unregistered, take it for write and mark them unregistered:
-> operations in progress finish first, later ones fail with -ENODEV, and
-> release() no longer touches the device.
-> 
-> The DMA map ioctl takes mmap_lock with the semaphore held, and mmap is
-> called with mmap_lock held, so mmap only trylocks the semaphore.
-> 
-> Fixes: 39ea74e33edc ("fpga: dfl: factor out feature device data from platform device data")
-> Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
-> ---
->  drivers/fpga/dfl-afu-main.c | 75 ++++++++++++++++++++++++-------
->  drivers/fpga/dfl-fme-main.c | 48 ++++++++++++++++----
->  drivers/fpga/dfl.c          | 88 ++++++++++++++++++++++++++++++++++++-
->  drivers/fpga/dfl.h          | 26 ++++++++---
->  4 files changed, 203 insertions(+), 34 deletions(-)
-> 
-> diff --git a/drivers/fpga/dfl-afu-main.c b/drivers/fpga/dfl-afu-main.c
-> index 245468b7b9220..1caf60a19687c 100644
-> --- a/drivers/fpga/dfl-afu-main.c
-> +++ b/drivers/fpga/dfl-afu-main.c
-> @@ -602,31 +602,40 @@ static struct dfl_feature_driver port_feature_drvs[] = {
->  
->  static int afu_open(struct inode *inode, struct file *filp)
->  {
-> -	struct dfl_feature_dev_data *fdata = dfl_fpga_inode_to_feature_dev_data(inode);
-> -	struct platform_device *fdev = fdata->dev;
-> +	struct dfl_feature_platform_data *pdata = dfl_fpga_inode_to_pdata(inode);
-> +	struct dfl_feature_dev_data *fdata;
->  	int ret;
->  
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return -ENODEV;
-> +
->  	mutex_lock(&fdata->lock);
->  	ret = dfl_feature_dev_use_begin(fdata, filp->f_flags & O_EXCL);
->  	if (!ret) {
-> -		dev_dbg(&fdev->dev, "Device File Opened %d Times\n",
-> +		dev_dbg(&fdata->dev->dev, "Device File Opened %d Times\n",
->  			dfl_feature_dev_use_count(fdata));
-> -		filp->private_data = fdev;
-> +		filp->private_data = pdata;
->  	}
->  	mutex_unlock(&fdata->lock);
->  
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
->  	return ret;
->  }
->  
->  static int afu_release(struct inode *inode, struct file *filp)
->  {
-> -	struct platform_device *pdev = filp->private_data;
-> +	struct dfl_feature_platform_data *pdata = filp->private_data;
->  	struct dfl_feature_dev_data *fdata;
->  	struct dfl_feature *feature;
->  
-> -	dev_dbg(&pdev->dev, "Device File Release\n");
-> +	/* The device is gone, and so may be fdata. */
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return 0;
->  
-> -	fdata = to_dfl_feature_dev_data(&pdev->dev);
-> +	dev_dbg(&fdata->dev->dev, "Device File Release\n");
->  
->  	mutex_lock(&fdata->lock);
->  	dfl_feature_dev_use_end(fdata);
-> @@ -640,6 +649,8 @@ static int afu_release(struct inode *inode, struct file *filp)
->  	}
->  	mutex_unlock(&fdata->lock);
->  
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
->  	return 0;
->  }
->  
-> @@ -760,17 +771,15 @@ afu_ioctl_dma_unmap(struct dfl_feature_dev_data *fdata, void __user *arg)
->  	return afu_dma_unmap_region(fdata, unmap.iova);
->  }
->  
-> -static long afu_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-> +static long __afu_ioctl(struct dfl_feature_dev_data *fdata, unsigned int cmd,
-> +			unsigned long arg)
->  {
-> -	struct platform_device *pdev = filp->private_data;
-> -	struct dfl_feature_dev_data *fdata;
-> +	struct platform_device *pdev = fdata->dev;
->  	struct dfl_feature *f;
->  	long ret;
->  
->  	dev_dbg(&pdev->dev, "%s cmd 0x%x\n", __func__, cmd);
->  
-> -	fdata = to_dfl_feature_dev_data(&pdev->dev);
-> -
->  	switch (cmd) {
->  	case DFL_FPGA_GET_API_VERSION:
->  		return DFL_FPGA_API_VERSION;
-> @@ -802,17 +811,33 @@ static long afu_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
->  	return -EINVAL;
->  }
->  
-> +static long afu_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-> +{
-> +	struct dfl_feature_platform_data *pdata = filp->private_data;
-> +	struct dfl_feature_dev_data *fdata;
-> +	long ret;
-> +
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return -ENODEV;
-> +
-> +	ret = __afu_ioctl(fdata, cmd, arg);
-> +
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
-> +	return ret;
-> +}
-> +
->  static const struct vm_operations_struct afu_vma_ops = {
->  #ifdef CONFIG_HAVE_IOREMAP_PROT
->  	.access = generic_access_phys,
->  #endif
->  };
->  
-> -static int afu_mmap(struct file *filp, struct vm_area_struct *vma)
-> +static int __afu_mmap(struct dfl_feature_dev_data *fdata,
-> +		      struct vm_area_struct *vma)
->  {
-> -	struct platform_device *pdev = filp->private_data;
->  	u64 size = vma->vm_end - vma->vm_start;
-> -	struct dfl_feature_dev_data *fdata;
->  	struct dfl_afu_mmio_region region;
->  	u64 offset;
->  	int ret;
-> @@ -820,8 +845,6 @@ static int afu_mmap(struct file *filp, struct vm_area_struct *vma)
->  	if (!(vma->vm_flags & VM_SHARED))
->  		return -EINVAL;
->  
-> -	fdata = to_dfl_feature_dev_data(&pdev->dev);
-> -
->  	offset = vma->vm_pgoff << PAGE_SHIFT;
->  	ret = afu_mmio_region_get_by_offset(fdata, offset, size, &region);
->  	if (ret)
-> @@ -847,6 +870,24 @@ static int afu_mmap(struct file *filp, struct vm_area_struct *vma)
->  			size, vma->vm_page_prot);
->  }
->  
-> +static int afu_mmap(struct file *filp, struct vm_area_struct *vma)
-> +{
-> +	struct dfl_feature_platform_data *pdata = filp->private_data;
-> +	struct dfl_feature_dev_data *fdata;
-> +	int ret;
-> +
-> +	/* mmap_lock is held, see dfl_fpga_dev_ops_tryenter() */
-> +	fdata = dfl_fpga_dev_ops_tryenter(pdata);
-> +	if (!fdata)
-> +		return -ENODEV;
-> +
-> +	ret = __afu_mmap(fdata, vma);
-> +
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
-> +	return ret;
-> +}
-> +
->  static const struct file_operations afu_fops = {
->  	.owner = THIS_MODULE,
->  	.open = afu_open,
-> diff --git a/drivers/fpga/dfl-fme-main.c b/drivers/fpga/dfl-fme-main.c
-> index b5f22d97742e5..10473dd13bfc3 100644
-> --- a/drivers/fpga/dfl-fme-main.c
-> +++ b/drivers/fpga/dfl-fme-main.c
-> @@ -604,29 +604,40 @@ static long fme_ioctl_check_extension(struct dfl_feature_dev_data *fdata,
->  
->  static int fme_open(struct inode *inode, struct file *filp)
->  {
-> -	struct dfl_feature_dev_data *fdata = dfl_fpga_inode_to_feature_dev_data(inode);
-> -	struct platform_device *fdev = fdata->dev;
-> +	struct dfl_feature_platform_data *pdata = dfl_fpga_inode_to_pdata(inode);
-> +	struct dfl_feature_dev_data *fdata;
->  	int ret;
->  
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return -ENODEV;
-> +
->  	mutex_lock(&fdata->lock);
->  	ret = dfl_feature_dev_use_begin(fdata, filp->f_flags & O_EXCL);
->  	if (!ret) {
-> -		dev_dbg(&fdev->dev, "Device File Opened %d Times\n",
-> +		dev_dbg(&fdata->dev->dev, "Device File Opened %d Times\n",
->  			dfl_feature_dev_use_count(fdata));
-> -		filp->private_data = fdata;
-> +		filp->private_data = pdata;
->  	}
->  	mutex_unlock(&fdata->lock);
->  
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
->  	return ret;
->  }
->  
->  static int fme_release(struct inode *inode, struct file *filp)
->  {
-> -	struct dfl_feature_dev_data *fdata = filp->private_data;
-> -	struct platform_device *pdev = fdata->dev;
-> +	struct dfl_feature_platform_data *pdata = filp->private_data;
-> +	struct dfl_feature_dev_data *fdata;
->  	struct dfl_feature *feature;
->  
-> -	dev_dbg(&pdev->dev, "Device File Release\n");
-> +	/* The device is gone, and so may be fdata. */
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return 0;
-> +
-> +	dev_dbg(&fdata->dev->dev, "Device File Release\n");
->  
->  	mutex_lock(&fdata->lock);
->  	dfl_feature_dev_use_end(fdata);
-> @@ -637,12 +648,14 @@ static int fme_release(struct inode *inode, struct file *filp)
->  						  feature->nr_irqs, NULL);
->  	mutex_unlock(&fdata->lock);
->  
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
->  	return 0;
->  }
->  
-> -static long fme_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-> +static long __fme_ioctl(struct dfl_feature_dev_data *fdata, unsigned int cmd,
-> +			unsigned long arg)
->  {
-> -	struct dfl_feature_dev_data *fdata = filp->private_data;
->  	struct platform_device *pdev = fdata->dev;
->  	struct dfl_feature *f;
->  	long ret;
-> @@ -673,6 +686,23 @@ static long fme_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
->  	return -EINVAL;
->  }
->  
-> +static long fme_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-> +{
-> +	struct dfl_feature_platform_data *pdata = filp->private_data;
-> +	struct dfl_feature_dev_data *fdata;
-> +	long ret;
-> +
-> +	fdata = dfl_fpga_dev_ops_enter(pdata);
-> +	if (!fdata)
-> +		return -ENODEV;
-> +
-> +	ret = __fme_ioctl(fdata, cmd, arg);
-> +
-> +	dfl_fpga_dev_ops_exit(pdata);
-> +
-> +	return ret;
-> +}
-> +
->  static int fme_dev_init(struct platform_device *pdev)
->  {
->  	struct dfl_feature_dev_data *fdata = to_dfl_feature_dev_data(&pdev->dev);
-> diff --git a/drivers/fpga/dfl.c b/drivers/fpga/dfl.c
-> index 6f5fa7b2fc54f..f1b7e22954c6c 100644
-> --- a/drivers/fpga/dfl.c
-> +++ b/drivers/fpga/dfl.c
-> @@ -45,6 +45,17 @@ static const char *dfl_pdata_key_strings[DFL_ID_MAX] = {
->  	"dfl-port-pdata",
->  };
->  
-> +/*
-> + * An FME ioctl can release a port, which unregisters the port's cdev ops
-> + * while the FME's ops_rwsem is held for read.
-> + */
-> +static struct lock_class_key dfl_ops_rwsem_keys[DFL_ID_MAX];
-> +
-> +static const char *dfl_ops_rwsem_key_strings[DFL_ID_MAX] = {
-> +	"dfl-fme-ops",
-> +	"dfl-port-ops",
-> +};
-> +
->  /**
->   * struct dfl_dev_info - dfl feature device information.
->   * @name: name string of the feature platform device.
-> @@ -645,6 +656,10 @@ int dfl_fpga_dev_ops_register(struct platform_device *pdev,
->  {
->  	struct dfl_feature_platform_data *pdata = dev_get_platdata(&pdev->dev);
->  
-> +	down_write(&pdata->ops_rwsem);
-> +	pdata->ops_unregistered = false;
-> +	up_write(&pdata->ops_rwsem);
-> +
->  	cdev_init(&pdata->cdev, fops);
->  	pdata->cdev.owner = owner;
->  
-> @@ -663,15 +678,80 @@ EXPORT_SYMBOL_GPL(dfl_fpga_dev_ops_register);
->  /**
->   * dfl_fpga_dev_ops_unregister - unregister cdev ops for feature dev
->   * @pdev: feature dev.
-> + *
-> + * The device file may still be open. Wait for the file operations in
-> + * progress and make the later ones fail, so that none of them reaches
-> + * the feature device once it is gone.
->   */
->  void dfl_fpga_dev_ops_unregister(struct platform_device *pdev)
->  {
->  	struct dfl_feature_platform_data *pdata = dev_get_platdata(&pdev->dev);
->  
->  	cdev_del(&pdata->cdev);
-> +
-> +	down_write(&pdata->ops_rwsem);
-> +	pdata->ops_unregistered = true;
-> +	up_write(&pdata->ops_rwsem);
->  }
->  EXPORT_SYMBOL_GPL(dfl_fpga_dev_ops_unregister);
->  
-> +/**
-> + * dfl_fpga_dev_ops_enter - begin a file operation on a feature device
-> + * @pdata: platform data of the feature device.
-> + *
-> + * Keep the cdev ops from being unregistered until dfl_fpga_dev_ops_exit().
-> + *
-> + * Return: the feature device data, or NULL if the cdev ops have been
-> + * unregistered. In that case the feature device data must not be used.
-> + */
-> +struct dfl_feature_dev_data *
-> +dfl_fpga_dev_ops_enter(struct dfl_feature_platform_data *pdata)
-> +{
-> +	down_read(&pdata->ops_rwsem);
-> +	if (pdata->ops_unregistered) {
-> +		up_read(&pdata->ops_rwsem);
-> +		return NULL;
-> +	}
-> +
-> +	return pdata->fdata;
-> +}
-> +EXPORT_SYMBOL_GPL(dfl_fpga_dev_ops_enter);
-> +
-> +/**
-> + * dfl_fpga_dev_ops_tryenter - dfl_fpga_dev_ops_enter() for mmap
-> + * @pdata: platform data of the feature device.
-> + *
-> + * An ioctl can take mmap_lock with the ops held, e.g. to account pinned
-> + * pages. With mmap_lock already held, do not wait behind an unregister
-> + * that waits for that ioctl: fail if the cdev ops are being unregistered.
-> + *
-> + * Return: the feature device data, or NULL.
-> + */
-> +struct dfl_feature_dev_data *
-> +dfl_fpga_dev_ops_tryenter(struct dfl_feature_platform_data *pdata)
-> +{
-> +	if (!down_read_trylock(&pdata->ops_rwsem))
-> +		return NULL;
-> +
-> +	if (pdata->ops_unregistered) {
-> +		up_read(&pdata->ops_rwsem);
-> +		return NULL;
-> +	}
-> +
-> +	return pdata->fdata;
-> +}
-> +EXPORT_SYMBOL_GPL(dfl_fpga_dev_ops_tryenter);
-> +
-> +/**
-> + * dfl_fpga_dev_ops_exit - end a file operation on a feature device
-> + * @pdata: platform data of the feature device.
-> + */
-> +void dfl_fpga_dev_ops_exit(struct dfl_feature_platform_data *pdata)
-> +{
-> +	up_read(&pdata->ops_rwsem);
-> +}
-> +EXPORT_SYMBOL_GPL(dfl_fpga_dev_ops_exit);
-> +
->  /**
->   * struct build_feature_devs_info - info collected during feature dev build.
->   *
-> @@ -863,7 +943,7 @@ binfo_create_feature_dev_data(struct build_feature_devs_info *binfo)
->   */
->  static int feature_dev_register(struct dfl_feature_dev_data *fdata)
->  {
-> -	struct dfl_feature_platform_data pdata = {};
-> +	struct dfl_feature_platform_data pdata = {}, *ppdata;
->  	struct platform_device *fdev;
->  	struct dfl_feature *feature;
->  	int ret;
-> @@ -890,6 +970,12 @@ static int feature_dev_register(struct dfl_feature_dev_data *fdata)
->  	if (ret)
->  		goto err_put_dev;
->  
-> +	ppdata = dev_get_platdata(&fdev->dev);
-> +	init_rwsem(&ppdata->ops_rwsem);
-> +	lockdep_set_class_and_name(&ppdata->ops_rwsem,
-> +				   &dfl_ops_rwsem_keys[fdata->type],
-> +				   dfl_ops_rwsem_key_strings[fdata->type]);
-> +
->  	ret = platform_device_add(fdev);
->  	if (ret)
->  		goto err_put_dev;
-> diff --git a/drivers/fpga/dfl.h b/drivers/fpga/dfl.h
-> index 9a65617bb8702..b8db43519f6d6 100644
-> --- a/drivers/fpga/dfl.h
-> +++ b/drivers/fpga/dfl.h
-> @@ -24,6 +24,7 @@
->  #include <linux/iopoll.h>
->  #include <linux/io-64-nonatomic-lo-hi.h>
->  #include <linux/platform_device.h>
-> +#include <linux/rwsem.h>
->  #include <linux/slab.h>
->  #include <linux/uuid.h>
->  #include <linux/fpga/fpga-region.h>
-> @@ -345,10 +346,19 @@ struct dfl_feature_dev_data {
->   *
->   * @cdev: cdev of feature dev.
->   * @fdata: dfl enumeration data for the dfl feature device.
-> + * @ops_rwsem: held for read by the file operations, for write when the cdev
-> + *	       ops are unregistered.
-> + * @ops_unregistered: set when the cdev ops are unregistered.
-> + *
-> + * The platform data lives as long as the feature device, which an open
-> + * device file keeps alive. @fdata does not: it belongs to the parent device
-> + * and may be freed once the feature device is removed.
->   */
->  struct dfl_feature_platform_data {
->  	struct cdev cdev;
->  	struct dfl_feature_dev_data *fdata;
-> +	struct rw_semaphore ops_rwsem;
-> +	bool ops_unregistered;
->  };
->  
->  static inline
-> @@ -418,15 +428,17 @@ int dfl_fpga_dev_ops_register(struct platform_device *pdev,
->  			      const struct file_operations *fops,
->  			      struct module *owner);
->  void dfl_fpga_dev_ops_unregister(struct platform_device *pdev);
-> +struct dfl_feature_dev_data *
-> +dfl_fpga_dev_ops_enter(struct dfl_feature_platform_data *pdata);
-> +struct dfl_feature_dev_data *
-> +dfl_fpga_dev_ops_tryenter(struct dfl_feature_platform_data *pdata);
-> +void dfl_fpga_dev_ops_exit(struct dfl_feature_platform_data *pdata);
->  
-> -static inline struct dfl_feature_dev_data *
-> -dfl_fpga_inode_to_feature_dev_data(struct inode *inode)
-> +static inline struct dfl_feature_platform_data *
-> +dfl_fpga_inode_to_pdata(struct inode *inode)
->  {
-> -	struct dfl_feature_platform_data *pdata;
-> -
-> -	pdata = container_of(inode->i_cdev, struct dfl_feature_platform_data,
-> -			     cdev);
-> -	return pdata->fdata;
-> +	return container_of(inode->i_cdev, struct dfl_feature_platform_data,
-> +			    cdev);
->  }
->  
->  #define dfl_fpga_dev_for_each_feature(fdata, feature)			    \
-> -- 
-> 2.56.1
-> 
+Agreed. Since a valid image is always a multiple of 4096 bytes, the
+driver can tell a misaligned image is broken by itself, so there is no
+reason to pad it and send it to the firmware.
+
+For v4, I plan to drop the padding and reject such an image in
+altera_cvp_write() before any data is sent. CvP mode was already entered
+in write_init(), so the session is torn down before returning.
+
+The check only applies to credit-based (V2) devices; V1 devices transfer
+one word at a time and are not affected. The CVP_CONFIG_ERROR change in
+write_complete() stays as in v3.
+
+I'll send it as v4.
+
+Thanks,
+Tze Yee
